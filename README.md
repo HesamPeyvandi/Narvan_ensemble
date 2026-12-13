@@ -4,9 +4,9 @@
 
 <br>
 
-![Phase](https://img.shields.io/badge/phase-0%20%E2%80%94%20planning%20done-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
-![Next.js](https://img.shields.io/badge/Next.js-planned-1B2A1F?style=for-the-badge&logo=nextdotjs&logoColor=F8F4E9)
-![TypeScript](https://img.shields.io/badge/TypeScript-planned-1B2A1F?style=for-the-badge&logo=typescript&logoColor=F8F4E9)
+![Phase](https://img.shields.io/badge/phase-1%20%E2%80%94%20foundation-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
+![Next.js](https://img.shields.io/badge/Next.js-16-1B2A1F?style=for-the-badge&logo=nextdotjs&logoColor=F8F4E9)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-1B2A1F?style=for-the-badge&logo=typescript&logoColor=F8F4E9)
 ![Supabase](https://img.shields.io/badge/Supabase-planned-1B2A1F?style=for-the-badge&logo=supabase&logoColor=F8F4E9)
 ![RTL](https://img.shields.io/badge/RTL-Persian--first-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
 
@@ -117,7 +117,7 @@ erDiagram
 | فاز | عنوان | وضعیت |
 |:--:|:--|:--:|
 | ۰ | بررسی و برنامه‌ریزی | ✅ انجام شد |
-| ۱ | پایه‌ی پروژه و سیستم طراحی | ⏳ |
+| ۱ | پایه‌ی پروژه و سیستم طراحی | ✅ |
 | ۲ | Supabase: دیتابیس، احراز هویت، ذخیره‌سازی | ⏳ |
 | ۳ | سایت عمومی | ⏳ |
 | ۴ | پنل مدیریت | ⏳ |
@@ -133,7 +133,12 @@ erDiagram
 
 ## ◈ اجرای محلی
 
-دستورهای نصب و اجرا پس از پایان **فاز ۱** و بر اساس پروژه‌ی واقعی در این بخش اضافه می‌شوند.
+```powershell
+npm install
+npm run dev
+```
+
+سپس `http://localhost:3000` را باز کنید. در این فاز متغیر محیطی لازم نیست.
 
 ## ◈ امنیت
 
