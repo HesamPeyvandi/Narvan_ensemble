@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { defaultTypography, fontFaceCss, typographyVars } from "@/lib/fonts";
+import { getSettings } from "@/lib/data";
 import { site } from "@/lib/site";
 import "@/styles/globals.css";
 
@@ -10,9 +11,13 @@ export const metadata: Metadata = {
   openGraph: { locale: "fa_IR", type: "website", siteName: site.name },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export const dynamic = "force-dynamic";
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const settings = await getSettings();
+  const typography = { ...defaultTypography, ...settings.typography };
   return (
-    <html lang="fa" dir="rtl" style={typographyVars(defaultTypography) as CSSProperties}>
+    <html lang="fa" dir="rtl" style={typographyVars(typography) as CSSProperties}>
       <body>
         <style dangerouslySetInnerHTML={{ __html: fontFaceCss }} />
         {children}

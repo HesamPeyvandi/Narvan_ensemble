@@ -1,0 +1,25 @@
+import { notFound } from "next/navigation";
+import { Gallery } from "@/components/Gallery";
+import { Spaced } from "@/components/Spaced";
+import { getMedia, getPerformances, imageUrl } from "@/lib/data";
+import { faDate } from "@/lib/format";
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = (await getPerformances()).find((x) => x.slug === slug);
+  if (!p) notFound();
+  const media = await getMedia(p.id);
+  return (
+    <article className="wrap page">
+      <h1><Spaced text={p.title} /></h1>
+      <p>{[faDate(new Date(p.performed_on)), p.venue, p.city].filter(Boolean).join("، ")}</p>
+      <p className="lead">{p.description}</p>
+      <Gallery
+        photos={media.filter((m) => m.kind === "photo").map((m) => ({ id: m.id, src: imageUrl(m.storage_path!), caption: m.caption }))}
+      />
+      {media.filter((m) => m.kind === "video_link").map((m) => (
+        <p key={m.id}><a href={m.external_url!} target="_blank" rel="noreferrer">تماشای ویدیو: {m.caption || p.title}</a></p>
+      ))}
+    </article>
+  );
+}

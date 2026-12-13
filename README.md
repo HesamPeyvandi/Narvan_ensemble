@@ -4,7 +4,7 @@
 
 <br>
 
-![Phase](https://img.shields.io/badge/phase-2%20%E2%80%94%20backend-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
+![Phase](https://img.shields.io/badge/phase-3%20%E2%80%94%20public%20site-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
 ![Next.js](https://img.shields.io/badge/Next.js-16-1B2A1F?style=for-the-badge&logo=nextdotjs&logoColor=F8F4E9)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-1B2A1F?style=for-the-badge&logo=typescript&logoColor=F8F4E9)
 ![Supabase](https://img.shields.io/badge/Supabase-ready-1B2A1F?style=for-the-badge&logo=supabase&logoColor=F8F4E9)
@@ -16,7 +16,7 @@
 
 <div dir="rtl">
 
-## ◈ درباره‌ی پروژه
+<p align="center"><img src="docs/assets/h-about.svg" alt="درباره‌ی پروژه" width="100%"></p>
 
 **نارون** هویت دیجیتال رسمی یک گروه موسیقی سنتی ایرانی است؛ سایتی فارسی‌محور با رویکرد نشریه‌ی هنری، همراه با یک **پنل مدیریت محتوای کامل** که بدون دست‌زدن به کد، همه‌ی بخش‌های سایت را قابل ویرایش می‌کند.
 
@@ -28,7 +28,7 @@
 
 <div align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></div>
 
-## ◈ تصاویر
+<p align="center"><img src="docs/assets/h-shots.svg" alt="تصاویر" width="100%"></p>
 
 <table dir="rtl">
 <tr>
@@ -43,19 +43,11 @@
 </tr>
 </table>
 
-### نمایش مراحل ساخت
-
-اسکرین‌شات‌ها در پایان هر فاز به‌روزرسانی می‌شوند.
-
-| فاز | پیش‌نمایش |
-|:--|:--|
-| ۱ — سیستم طراحی | ⏳ *پس از پایان فاز ۱* |
-| ۳ — سایت عمومی (دسکتاپ / موبایل) | ⏳ *پس از پایان فاز ۳* |
-| ۴ — پنل مدیریت | ⏳ *پس از پایان فاز ۴* |
+<p align="center"><img src="docs/assets/showcase.svg" alt="پیش‌نمایش متحرک سایت" width="100%"><br><sub>فاز ۳، با محتوای نمونه‌ی موقت</sub></p>
 
 <div align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></div>
 
-## ◈ بخش‌های سایت
+<p align="center"><img src="docs/assets/h-parts.svg" alt="بخش‌های سایت" width="100%"></p>
 
 | صفحه | شرح |
 |:--|:--|
@@ -64,7 +56,7 @@
 | **آرشیو اجراها** | بایگانی گاه‌شمار با فیلتر سال و دسته، و آلبوم رسانه‌ی مستقل برای هر اجرا |
 | **`/admin`** | مدیریت صفحه‌ی اصلی، اعضا، اجراها، کتابخانه‌ی رسانه و تنظیمات سراسری |
 
-## ◈ ویژگی‌های کلیدی
+<p align="center"><img src="docs/assets/h-features.svg" alt="ویژگی‌های کلیدی" width="100%"></p>
 
 - **فارسی‌محور از پایه:** `lang="fa"` و `dir="rtl"`، تایپوگرافی ویژه‌ی فارسی، نیم‌فاصله و ارقام فارسی
 - **سیستم فونت قابل‌تنظیم:** فونت **Ray** به‌صورت محلی، با رجیستری مرکزی؛ فونت تیتر و متن مستقل از هم و قابل تغییر از پنل
@@ -76,7 +68,7 @@
 
 <div align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></div>
 
-## ◈ معماری
+<p align="center"><img src="docs/assets/h-arch.svg" alt="معماری" width="100%"></p>
 
 ```mermaid
 flowchart LR
@@ -112,26 +104,17 @@ erDiagram
 
 > این‌ها طراحی اولیه‌اند و در فاز ۲ نهایی و با مایگریشن پیاده‌سازی می‌شوند.
 
-## ◈ نقشه‌ی راه
+<p align="center"><img src="docs/assets/h-road.svg" alt="نقشه‌ی راه" width="100%"></p>
 
-| فاز | عنوان | وضعیت |
-|:--:|:--|:--:|
-| ۰ | بررسی و برنامه‌ریزی | ✅ انجام شد |
-| ۱ | پایه‌ی پروژه و سیستم طراحی | ✅ |
-| ۲ | Supabase: دیتابیس، احراز هویت، ذخیره‌سازی | ✅ |
-| ۳ | سایت عمومی | ⏳ |
-| ۴ | پنل مدیریت | ⏳ |
-| ۵ | یکپارچه‌سازی و صیقل بصری | ⏳ |
-| ۶ | تست، امنیت و بهینه‌سازی | ⏳ |
-| ۷ | دیپلوی نهایی روی Vercel | ⏳ |
+<p align="center"><img src="docs/assets/roadmap.svg" alt="نقشه‌ی راه: برنامه‌ریزی، پایه، دیتابیس و سایت عمومی انجام شده؛ پنل مدیریت، صیقل، تست و انتشار باقی مانده" width="100%"></p>
 
-## ◈ هویت بصری
+<p align="center"><img src="docs/assets/h-style.svg" alt="هویت بصری" width="100%"></p>
 
 - **پالت:** کرم گرم `#F8F4E9` و سبز بسیار تیره `#1B2A1F`، برگرفته از لوگو؛ به‌همراه یک رنگ تأکید کم‌مصرف از کاشی‌های عکس هیرو
 - **تایپوگرافی:** خانواده‌ی **Ray** در ۷ وزن
 - **جهت هنری:** مینیمالیسم تحریریه‌ای، فضای سفید سخاوتمندانه، تصویر سینمایی، بدون تزئینات کلیشه‌ای
 
-## ◈ اجرای محلی
+<p align="center"><img src="docs/assets/h-run.svg" alt="اجرای محلی" width="100%"></p>
 
 ```powershell
 npm install
@@ -140,7 +123,7 @@ npm run dev
 
 سپس `http://localhost:3000` را باز کنید. برای Supabase: فایل `.env.example` را به `.env.local` کپی و پر کنید، SQL داخل `supabase/migrations` را اجرا کنید و سپس `npm run test:db` و `npm run check:backend` را بزنید.
 
-## ◈ امنیت
+<p align="center"><img src="docs/assets/h-sec.svg" alt="امنیت" width="100%"></p>
 
 کلید `service-role` و هر رمز یا توکنی هرگز در مخزن قرار نمی‌گیرد. تنظیمات از طریق متغیرهای محیطی و فایل `.env.example` (فقط نام و مقدار نمونه) مدیریت می‌شود.
 
