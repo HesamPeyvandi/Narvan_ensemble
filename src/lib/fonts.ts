@@ -27,6 +27,7 @@ export function typographyVars(t: Typography): Record<string, string> {
     (Object.keys(t) as FontRole[]).flatMap((role) => [
       [`--font-${role}`, `"${fontRegistry[t[role].font].family}", Tahoma, sans-serif`],
       [`--weight-${role}`, String(t[role].weight)],
+      [`--gap-${role}`, t[role].weight >= 800 ? "0.05em" : "0em"],
     ]),
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { Spaced } from "@/components/Spaced";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
@@ -9,7 +10,7 @@ export function Header() {
     <header className="wrap header">
       <Link href="/" className="brand">
         <img src="/images/logo.png" alt="" />
-        {site.name}
+        <Spaced text={site.name} />
       </Link>
       <nav className="nav" aria-label="منوی اصلی">
         {site.nav.map((i) => (

@@ -40,3 +40,4 @@ img{max-width:100%;display:block}
   .arch img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
   @keyframes settle{from{transform:scale(1.08);opacity:0}}
 }
+.spaced>span:not(:last-child){margin-inline-end:var(--gap)}

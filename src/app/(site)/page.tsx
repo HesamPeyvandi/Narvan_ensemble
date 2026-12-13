@@ -1,10 +1,11 @@
+import { Spaced } from "@/components/Spaced";
 import { site } from "@/lib/site";
 
 export default function Home() {
   return (
     <section className="wrap hero">
       <div>
-        <h1>{site.name}</h1>
+        <h1><Spaced text={site.name} role="display" /></h1>
         <p className="slogan">
           {site.sloganLines.map((line) => <span key={line}>{line} </span>)}
         </p>

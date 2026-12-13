@@ -1,0 +1,42 @@
+// تست مایگریشن و سیاست‌های امنیتی روی Postgres درون‌حافظه‌ای (جایگزین ساده برای auth و storage)
+import { PGlite } from "@electric-sql/pglite";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const db = new PGlite();
+await db.exec(`
+  create role anon; create role authenticated;
+  create schema auth; create table auth.users (id uuid primary key);
+  create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
+  create schema storage;
+  create table storage.buckets (id text primary key, name text, public boolean, file_size_limit int, allowed_mime_types text[]);
+  create table storage.objects (bucket_id text); alter table storage.objects enable row level security;
+  grant usage on schema public, auth, storage to anon, authenticated;
+  grant insert on storage.objects to anon, authenticated;
+`);
+await db.exec(readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8"));
+
+const admin = "00000000-0000-0000-0000-000000000001", other = "00000000-0000-0000-0000-000000000002";
+await db.exec(`
+  insert into auth.users values ('${admin}'), ('${other}'); insert into public.admins values ('${admin}');
+  insert into performances (slug,title,performed_on,is_published) values ('open','a','2026-01-01',true), ('draft','b','2026-01-02',false);
+  insert into media_items (performance_id,kind,storage_path) select id,'photo',slug from performances;
+`);
+const as = async (role, uid = "") => db.exec(`reset role; set test.uid = '${uid}'; set role ${role}`);
+const count = async (t) => (await db.query(`select count(*)::int as n from ${t}`)).rows[0].n;
+const add = `insert into members (full_name) values ('x')`;
+
+await as("anon");
+assert.equal(await count("performances"), 1);
+assert.equal(await count("media_items"), 1);
+await assert.rejects(db.query(add));
+await assert.rejects(db.query("select * from admins"));
+await as("authenticated", other);
+await assert.rejects(db.query(add));
+await assert.rejects(db.query("insert into storage.objects values ('media')"));
+await as("authenticated", admin);
+await db.query(add);
+await db.query("insert into storage.objects values ('media')");
+assert.equal(await count("performances"), 2);
+await assert.rejects(db.query("insert into media_items (kind,storage_path) values ('photo','orphan')"));
+console.log("✓ مایگریشن و RLS درست کار می‌کنند");

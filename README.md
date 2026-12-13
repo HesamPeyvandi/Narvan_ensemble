@@ -4,10 +4,10 @@
 
 <br>
 
-![Phase](https://img.shields.io/badge/phase-1%20%E2%80%94%20foundation-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
+![Phase](https://img.shields.io/badge/phase-2%20%E2%80%94%20backend-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
 ![Next.js](https://img.shields.io/badge/Next.js-16-1B2A1F?style=for-the-badge&logo=nextdotjs&logoColor=F8F4E9)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-1B2A1F?style=for-the-badge&logo=typescript&logoColor=F8F4E9)
-![Supabase](https://img.shields.io/badge/Supabase-planned-1B2A1F?style=for-the-badge&logo=supabase&logoColor=F8F4E9)
+![Supabase](https://img.shields.io/badge/Supabase-ready-1B2A1F?style=for-the-badge&logo=supabase&logoColor=F8F4E9)
 ![RTL](https://img.shields.io/badge/RTL-Persian--first-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
 
 <img src="docs/assets/divider.svg" alt="" width="100%">
@@ -118,7 +118,7 @@ erDiagram
 |:--:|:--|:--:|
 | ۰ | بررسی و برنامه‌ریزی | ✅ انجام شد |
 | ۱ | پایه‌ی پروژه و سیستم طراحی | ✅ |
-| ۲ | Supabase: دیتابیس، احراز هویت، ذخیره‌سازی | ⏳ |
+| ۲ | Supabase: دیتابیس، احراز هویت، ذخیره‌سازی | ✅ |
 | ۳ | سایت عمومی | ⏳ |
 | ۴ | پنل مدیریت | ⏳ |
 | ۵ | یکپارچه‌سازی و صیقل بصری | ⏳ |
@@ -138,7 +138,7 @@ npm install
 npm run dev
 ```
 
-سپس `http://localhost:3000` را باز کنید. در این فاز متغیر محیطی لازم نیست.
+سپس `http://localhost:3000` را باز کنید. برای Supabase: فایل `.env.example` را به `.env.local` کپی و پر کنید، SQL داخل `supabase/migrations` را اجرا کنید و سپس `npm run test:db` و `npm run check:backend` را بزنید.
 
 ## ◈ امنیت
 
