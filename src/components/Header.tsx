@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 
-export function Header() {
+export function Header({ logo }: { logo: string }) {
   const path = usePathname();
   return (
     <header className="wrap header">
       <Link href="/" className="brand">
-        <img src="/images/logo.png" alt="" />
+        <img src={logo} alt="" />
         <Spaced text={site.name} />
       </Link>
       <nav className="nav" aria-label="منوی اصلی">

@@ -1,0 +1,72 @@
+"use server";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "./auth";
+import { entities, type Field } from "./config";
+
+export async function login(form: FormData) {
+  const db = await createClient();
+  const { error } = await db.auth.signInWithPassword({ email: String(form.get("email")), password: String(form.get("password")) });
+  redirect(error ? "/admin/login?error=1" : "/admin");
+}
+export async function logout() {
+  await (await createClient()).auth.signOut();
+  redirect("/admin/login");
+}
+
+function read(fields: Field[], form: FormData) {
+  return Object.fromEntries(fields.map((f) => {
+    const v = String(form.get(f.name) ?? "").trim();
+    if (f.type === "checkbox") return [f.name, v === "on"];
+    if (f.type === "number") return [f.name, v === "" ? null : Number(v)];
+    if (f.type === "image" || f.type === "category") return [f.name, v || null];
+    return [f.name, v];
+  }));
+}
+
+export async function save(slug: string, id: string, form: FormData) {
+  const db = await requireAdmin();
+  const e = entities[slug];
+  const values: Record<string, unknown> = read(e.fields, form);
+  if (e.json) values[e.json.column] = read(e.json.fields, form);
+  if (slug === "members") values.sort_order ??= 0;
+  if (slug === "home") values.sort_order ??= 0;
+  if (slug === "performances") values.slug ||= `p-${Date.now()}`;
+  const key = e.key ?? "id";
+  const q = id === "new" ? db.from(e.table).insert(values) : db.from(e.table).update(values).eq(key, slug === "settings" ? true : id);
+  const { data, error } = await q.select();
+  if (error || !data?.length) redirect(`/admin/${slug}/${id}?error=1`);
+  // فایل‌های جایگزین‌شده از Storage پاک می‌شوند
+  const kept = Array.from(form.entries()).filter(([k]) => k !== "_old").map(([, v]) => v);
+  const old = String(form.get("_old") ?? "").split("|").filter((p) => p && !kept.includes(p));
+  if (old.length) await db.storage.from("media").remove(old);
+  redirect(`/admin/${slug}/${data[0][key]}?ok=1`);
+}
+
+export async function remove(slug: string, id: string) {
+  const db = await requireAdmin();
+  const e = entities[slug];
+  if (e.fixed) redirect(`/admin/${slug}`);
+  const { data: media } = slug === "performances" ? await db.from("media_items").select("storage_path").eq("performance_id", id) : { data: [] };
+  const { data, error } = await db.from(e.table).delete().eq("id", id).select();
+  if (error || !data?.length) redirect(`/admin/${slug}/${id}?error=1`);
+  const paths = [data[0].photo_path, data[0].poster_path, ...(media ?? []).map((m) => m.storage_path)].filter(Boolean);
+  if (paths.length) await db.storage.from("media").remove(paths);
+  redirect(`/admin/${slug}?ok=1`);
+}
+
+export async function saveMedia(performance: string, id: string | null, form: FormData) {
+  const db = await requireAdmin();
+  const values = { caption: String(form.get("caption") ?? ""), category_id: String(form.get("category_id") || "") || null, sort_order: Number(form.get("sort_order")) || 0 };
+  const { error } = id
+    ? await db.from("media_items").update(values).eq("id", id)
+    : await db.from("media_items").insert({ ...values, performance_id: performance, kind: "video_link", external_url: String(form.get("url")) });
+  redirect(`/admin/performances/${performance}?${error ? "error" : "ok"}=1`);
+}
+
+export async function removeMedia(performance: string, id: string) {
+  const db = await requireAdmin();
+  const { data } = await db.from("media_items").delete().eq("id", id).select();
+  if (data?.[0]?.storage_path) await db.storage.from("media").remove([data[0].storage_path]);
+  redirect(`/admin/performances/${performance}?${data?.length ? "ok" : "error"}=1`);
+}

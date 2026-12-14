@@ -4,7 +4,7 @@
 
 <br>
 
-![Phase](https://img.shields.io/badge/phase-3%20%E2%80%94%20public%20site-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
+![Phase](https://img.shields.io/badge/phase-4%20%E2%80%94%20admin%20panel-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
 ![Next.js](https://img.shields.io/badge/Next.js-16-1B2A1F?style=for-the-badge&logo=nextdotjs&logoColor=F8F4E9)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-1B2A1F?style=for-the-badge&logo=typescript&logoColor=F8F4E9)
 ![Supabase](https://img.shields.io/badge/Supabase-ready-1B2A1F?style=for-the-badge&logo=supabase&logoColor=F8F4E9)
@@ -67,6 +67,11 @@
 - **قابل‌حمل:** فرانت‌اند، دیتابیس، احراز هویت و فایل‌ها از هم مستقل‌اند؛ وابستگی غیرضروری به Vercel ندارد
 
 <div align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></div>
+
+<p align="center"><img src="docs/assets/h-admin.svg" alt="پنل مدیریت" width="100%"></p>
+<p align="center"><img src="docs/assets/flow.svg" alt="تغییرات پنل بدون بیلد مجدد در سایت دیده می‌شود" width="100%"></p>
+
+نشانی پنل: `/admin`
 
 <p align="center"><img src="docs/assets/h-arch.svg" alt="معماری" width="100%"></p>
 
