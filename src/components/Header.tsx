@@ -10,7 +10,7 @@ export function Header({ logo }: { logo: string }) {
     <header className="wrap header">
       <Link href="/" className="brand">
         <img src={logo} alt="" />
-        <Spaced text={site.name} />
+        <Spaced text="گروه موسیقی نارون" />
       </Link>
       <nav className="nav" aria-label="منوی اصلی">
         {site.nav.map((i) => (

@@ -70,3 +70,11 @@ dialog::backdrop{background:#000c}
   }
 }
 .contacts{display:flex;flex-wrap:wrap;gap:var(--space-2);padding:0;list-style:none}
+.divider{aspect-ratio:1600/162;max-width:52rem;background:var(--brick);mask:url(/images/section-divider.png) center/contain no-repeat}
+@media (max-width:40rem){.brand{font-size:1.1rem}.header{justify-content:center}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .divider{animation:unfold both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    @keyframes unfold{from{clip-path:inset(0 50%);opacity:0;scale:.9}to{clip-path:inset(0 0)}}
+  }
+}

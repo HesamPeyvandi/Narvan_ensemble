@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { MemberList, PerformanceList } from "@/components/Cards";
 import { Spaced } from "@/components/Spaced";
 import { getMembers, getPerformances, getSections, imageUrl } from "@/lib/data";
@@ -8,7 +9,7 @@ const titles: Record<string, string> = { intro: "درباره‌ی نارون", 
 
 export default async function Home() {
   const [sections, members, shows] = await Promise.all([getSections(), getMembers(), getPerformances()]);
-  return sections.map(({ key, content: c }) => {
+  return sections.map(({ key, content: c }, i) => {
     if (key === "hero") {
       const slogan = c.slogan || site.slogan;
       return (
@@ -25,7 +26,9 @@ export default async function Home() {
       );
     }
     return (
-      <section key={key} id={key} className={`wrap block block-${key}`}>
+      <Fragment key={key}>
+      {i > 0 && <div className="wrap divider" aria-hidden="true" />}
+      <section id={key} className={`wrap block block-${key}`}>
         <h2><Spaced text={c.title || titles[key] || key} /></h2>
         {key === "members" ? (
           <><MemberList members={members.filter((m) => m.is_featured)} /><Link href="/members">همه‌ی اعضا</Link></>
@@ -35,6 +38,7 @@ export default async function Home() {
           <p className="lead">{c.text || "[متن این بخش بعداً اضافه می‌شود]"}</p>
         )}
       </section>
+      </Fragment>
     );
   });
 }

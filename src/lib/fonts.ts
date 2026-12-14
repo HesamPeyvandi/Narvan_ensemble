@@ -1,6 +1,7 @@
 // رجیستری مرکزی فونت‌ها: برای فونت جدید، فایل‌ها را در public/fonts بگذار و اینجا ثبت کن.
 export const fontRegistry = {
   ray: { family: "Ray", dir: "/fonts/ray", weights: [300, 400, 500, 700, 800, 900, 950] },
+  hasti: { family: "Hasti", dir: "/fonts/hasti", weights: [900] },
 } as const;
 
 export type FontId = keyof typeof fontRegistry;
@@ -11,13 +12,13 @@ export type Typography = Record<FontRole, { font: FontId; weight: number }>;
 export const defaultTypography: Typography = {
   heading: { font: "ray", weight: 800 },
   body: { font: "ray", weight: 400 },
-  display: { font: "ray", weight: 950 },
+  display: { font: "hasti", weight: 900 },
 };
 
 export const fontFaceCss = Object.values(fontRegistry)
   .flatMap((f) =>
     f.weights.map(
-      (w) => `@font-face{font-family:"${f.family}";src:url(${f.dir}/${w}.woff2) format("woff2");font-weight:${w};font-display:swap}`,
+      (w) => `@font-face{font-family:"${f.family}";src:url(${f.dir}/${w}.woff2) format("woff2");font-weight:${f.weights.length === 1 ? "100 950" : w};font-display:swap}`,
     ),
   )
   .join("");
@@ -27,7 +28,7 @@ export function typographyVars(t: Typography): Record<string, string> {
     (Object.keys(t) as FontRole[]).flatMap((role) => [
       [`--font-${role}`, `"${fontRegistry[t[role].font].family}", Tahoma, sans-serif`],
       [`--weight-${role}`, String(t[role].weight)],
-      [`--gap-${role}`, t[role].weight >= 800 ? "0.05em" : "0em"],
+      [`--gap-${role}`, t[role].font === "ray" && t[role].weight >= 800 ? "0.05em" : "0em"],
     ]),
   );
 }
