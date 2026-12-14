@@ -26,7 +26,7 @@ export const fontFaceCss = Object.values(fontRegistry)
 export function typographyVars(t: Typography): Record<string, string> {
   return Object.fromEntries(
     (Object.keys(t) as FontRole[]).flatMap((role) => [
-      [`--font-${role}`, `"${fontRegistry[t[role].font].family}", Tahoma, sans-serif`],
+      [`--font-${role}`, `"${fontRegistry[t[role].font].family}", "Ray", Tahoma, sans-serif`],
       [`--weight-${role}`, String(t[role].weight)],
     ]),
   );
