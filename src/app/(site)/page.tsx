@@ -35,7 +35,7 @@ export default async function Home() {
       <section id={key} className={`wrap block block-${key}`}>
         <h2>{c.title || titles[key] || key}</h2>
         {key === "members" ? (
-          <><MemberList members={members.filter((m) => m.is_featured)} /><Link href="/members">همه‌ی اعضا</Link></>
+          <><MemberList members={members.filter((m) => m.is_featured)} /></>
         ) : key === "performances" ? (
           <><PerformanceList items={shows.filter((s) => s.is_featured)} />
           <div className="videos">

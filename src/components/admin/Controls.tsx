@@ -10,10 +10,12 @@ export function Submit({ children }: { children: React.ReactNode }) {
 }
 
 export function Delete({ action }: { action: () => Promise<void> }) {
-  const [sure, setSure] = useState(false);
-  return sure ? (
-    <form action={action} className="row"><Submit>بله، برای همیشه حذف شود</Submit><button type="button" className="ghost" onClick={() => setSure(false)}>انصراف</button></form>
-  ) : <button type="button" className="danger" onClick={() => setSure(true)}>حذف</button>;
+  return (
+    <details className="del">
+      <summary className="danger">حذف</summary>
+      <form action={action}><Submit>بله، برای همیشه حذف شود</Submit></form>
+    </details>
+  );
 }
 
 async function upload(file: File) {

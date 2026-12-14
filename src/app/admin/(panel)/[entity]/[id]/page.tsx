@@ -2,12 +2,12 @@ import { JalaliDate } from "@/components/admin/JalaliDate";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Delete, GalleryUpload, ImageField, Submit } from "@/components/admin/Controls";
-import { remove, removeMedia, save, saveMedia } from "@/lib/admin/actions";
+import { remove, removeMedia, save, saveMedia, uploadPhoto } from "@/lib/admin/actions";
 import { requireAdmin } from "@/lib/admin/auth";
 import { entities, sectionNames, type Field } from "@/lib/admin/config";
 import { imageUrl } from "@/lib/data";
 
-export default async function Edit({ params, searchParams }: { params: Promise<{ entity: string; id: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
+export default async function Edit({ params, searchParams }: { params: Promise<{ entity: string; id: string }>; searchParams: Promise<{ ok?: string; error?: string; msg?: string }> }) {
   const { entity, id } = await params;
   const e = entities[entity];
   if (!e) notFound();
@@ -40,9 +40,20 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
   const inputs = [...e.fields.map((f) => field(f, row)), ...(e.json?.fields.filter((f) => entity !== "home" || id === "hero" || ["title", "text"].includes(f.name)).map((f) => field(f, row[e.json!.column] ?? {})) ?? [])];
   return (
     <>
-      <div className="head"><h1>{id === "new" ? "افزودن" : "ویرایش"}: {entity === "home" ? sectionNames[id] : e.label}</h1><Link className="ghost" href={`/admin/${entity}`}>بازگشت ›</Link></div>
+      <div className="head"><h1>{id === "new" ? "افزودن" : "ویرایش"}: {entity === "home" ? sectionNames[id] : e.label}</h1><Link className="ghost" href={`/admin/${entity}`}>بازگشت</Link></div>
       {q.ok && <p className="alert" role="status">ذخیره شد ✓</p>}
       {q.error && <p className="alert" role="alert">انجام نشد. مقادیر تکراری یا وابستگی‌ها را بررسی کنید.</p>}
+      {q.msg && <p className="alert" role="alert">{q.msg}</p>}
+      {e.photo && id !== "new" && (
+        <form className="card drop" action={uploadPhoto.bind(null, entity, id)}>
+          <strong>عکس</strong>
+          {row[e.photo] && <img src={imageUrl(row[e.photo])} alt="" />}
+          <input type="file" name="file" accept="image/jpeg,image/png,image/webp" required />
+          <Submit>آپلود و ذخیره‌ی عکس</Submit>
+          <small>JPG، PNG یا WebP تا ۴ مگابایت</small>
+        </form>
+      )}
+      {e.photo && id === "new" && <p className="alert">اول «ذخیره» کنید؛ بعد کادر آپلود عکس ظاهر می‌شود.</p>}
       <form className="card form" key={JSON.stringify(row)} action={save.bind(null, entity, id)}>
         {inputs}
         <input type="hidden" name="_old" value={images.filter(Boolean).join("|")} />

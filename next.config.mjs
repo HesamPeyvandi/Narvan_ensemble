@@ -6,4 +6,4 @@ const headers = [
   { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; frame-src https://www.aparat.com" },
 ];
 
-export default { poweredByHeader: false, headers: async () => [{ source: "/:path*", headers }] };
+export default { poweredByHeader: false, experimental: { serverActions: { bodySizeLimit: "5mb" } }, outputFileTracingIncludes: { "/**": ["./src/styles/globals.css"] }, headers: async () => [{ source: "/:path*", headers }] };

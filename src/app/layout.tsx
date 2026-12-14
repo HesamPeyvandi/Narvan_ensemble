@@ -3,7 +3,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { defaultTypography, fontFaceCss, typographyVars } from "@/lib/fonts";
 import { getSettings, imageUrl } from "@/lib/data";
 import { site, siteUrl } from "@/lib/site";
-import "@/styles/globals.css";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
@@ -29,7 +30,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="fa" dir="rtl" style={typographyVars(typography) as CSSProperties}>
       <body>
-        <style dangerouslySetInnerHTML={{ __html: fontFaceCss }} />
+        <style dangerouslySetInnerHTML={{ __html: fontFaceCss + readFileSync(join(process.cwd(), "src/styles/globals.css"), "utf8") }} />
         {children}
       </body>
     </html>

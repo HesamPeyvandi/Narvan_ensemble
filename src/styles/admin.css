@@ -58,3 +58,5 @@
   .side .end{margin:0}
   .form{grid-template-columns:minmax(0,1fr)}
 }
+.del summary{display:inline-flex;list-style:none;margin-bottom:.75rem}
+.del summary::-webkit-details-marker{display:none}

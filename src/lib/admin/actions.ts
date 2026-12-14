@@ -87,3 +87,24 @@ export async function importMembers() {
   if (missing.length) await db.from("members").insert(missing);
   redirect("/admin/members?ok=1");
 }
+
+export async function uploadPhoto(slug: string, id: string, form: FormData) {
+  const db = await requireAdmin();
+  const e = entities[slug];
+  const back = `/admin/${slug}/${id}`;
+  const fail = (m: string): never => redirect(`${back}?msg=${encodeURIComponent(m)}`);
+  const file = form.get("file");
+  if (!e.photo) fail("این بخش عکس ندارد");
+  if (!(file instanceof File) || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) fail("فقط JPG، PNG یا WebP");
+  const f = file as File;
+  if (f.size > 4 * 1024 * 1024) fail("حجم عکس باید کمتر از ۴ مگابایت باشد");
+  const path = `${Date.now()}-${Math.round(Math.random() * 1e6)}.${f.type.split("/")[1]}`;
+  const up = await db.storage.from("media").upload(path, f, { contentType: f.type });
+  if (up.error) fail(`آپلود ناموفق: ${up.error.message}`);
+  const { data: before } = await db.from(e.table).select("*").eq("id", id).maybeSingle();
+  const { data, error } = await db.from(e.table).update({ [e.photo!]: path }).eq("id", id).select();
+  if (error || !data?.length) fail(`ذخیره ناموفق: ${error?.message ?? "دسترسی مدیر ندارید"}`);
+  const old = before?.[e.photo!];
+  if (old) await db.storage.from("media").remove([old]);
+  redirect(`${back}?ok=1`);
+}

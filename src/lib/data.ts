@@ -21,7 +21,7 @@ async function orSample<T>(sample: T[], query: Promise<T[]>) {
   return data.length ? data : sample;
 }
 export const getVideos = () => rows<Media>(db().from("media_items").select("*").eq("kind", "video_link").order("created_at", { ascending: false }).limit(4)).catch(() => []);
-export const imageUrl = (path: string) => `${supabaseEnv().url}/storage/v1/object/public/media/${path}`;
+export const imageUrl = (path: string) => `${supabaseEnv().url.replace(/\/+$/, "")}/storage/v1/object/public/media/${path}`;
 // فیلتر is_published اینجا هم لازم است تا مدیرِ واردشده پیش‌نویس‌ها را در سایت عمومی نبیند.
 export const getSections = () => orSample(sampleSections, rows<Section>(db().from("home_sections").select("key,content").eq("is_visible", true).order("sort_order")));
 export const getSettings = async () => (await rows<{ data: Record<string, any> }>(db().from("site_settings").select("data")))[0]?.data ?? {};

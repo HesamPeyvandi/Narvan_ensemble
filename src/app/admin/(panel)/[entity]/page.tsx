@@ -37,7 +37,7 @@ export default async function List({ params, searchParams }: { params: Promise<{
                 {image ? <img className="avatar" src={imageUrl(image)} alt="" /> : <span className="avatar">{title.slice(0, 1)}</span>}
                 <strong>{title}</strong>
                 {visible !== undefined && <span className={visible ? "badge" : "badge off"}>{visible ? "نمایان" : "پنهان"}</span>}
-                <span>ویرایش ‹</span>
+                <span>ویرایش</span>
               </Link>
             </li>
           );

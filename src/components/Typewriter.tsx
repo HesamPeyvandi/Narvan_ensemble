@@ -8,12 +8,16 @@ export function Typewriter({ text }: { text: string }) {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let i = 0;
-    setN(0);
-    const t = setInterval(() => {
-      setN(++i);
-      if (i >= total) clearInterval(t);
-    }, 90);
-    return () => clearInterval(t);
+    let t: ReturnType<typeof setTimeout>;
+    const step = () => {
+      setN(i);
+      const done = i >= total;
+      const wait = done ? 4000 : 110;
+      i = done ? 0 : i + 1;
+      t = setTimeout(step, wait);
+    };
+    step();
+    return () => clearTimeout(t);
   }, [total]);
   let used = 0;
   return (
