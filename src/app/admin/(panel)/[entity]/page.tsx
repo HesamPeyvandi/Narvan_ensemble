@@ -1,3 +1,6 @@
+import { Submit } from "@/components/admin/Controls";
+import { importMembers } from "@/lib/admin/actions";
+import { sampleMembers } from "@/lib/sample";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
@@ -16,6 +19,12 @@ export default async function List({ params, searchParams }: { params: Promise<{
       {(await searchParams).ok && <p className="alert" role="status">انجام شد ✓</p>}
       {error && <p className="alert" role="alert">خواندن اطلاعات ناموفق بود.</p>}
       {data?.length === 0 && <p className="card">هنوز چیزی ثبت نشده. با دکمه‌ی «افزودن» شروع کنید.</p>}
+      {entity === "members" && sampleMembers.some((s) => !data?.some((r) => r.full_name === s.full_name)) && (
+        <form className="card" action={importMembers}>
+          <p>برای گذاشتن عکس، اول اعضا باید ثبت شوند. بعد روی هر نام بزنید، عکس را انتخاب کنید و «ذخیره» را بزنید.</p>
+          <Submit>ثبت هفت عضو گروه</Submit>
+        </form>
+      )}
       <ul className="items">
         {data?.map((r) => {
           const id = String(r[e.key ?? "id"]);

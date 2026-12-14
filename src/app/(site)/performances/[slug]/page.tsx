@@ -1,9 +1,15 @@
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
 import { VideoFrame } from "@/components/VideoFrame";
-import { Spaced } from "@/components/Spaced";
 import { getMedia, getPerformances, imageUrl } from "@/lib/data";
 import { faDate } from "@/lib/format";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = (await getPerformances()).find((x) => x.slug === slug);
+  if (!p) return {};
+  return { title: p.title, description: p.description, openGraph: { title: p.title, images: [p.poster_path ? imageUrl(p.poster_path) : "/images/hero.webp"] } };
+}
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -12,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const media = await getMedia(p.id);
   return (
     <article className="wrap page">
-      <h1><Spaced text={p.title} /></h1>
+      <h1>{p.title}</h1>
       <p>{[faDate(new Date(p.performed_on)), p.venue, p.city].filter(Boolean).join("، ")}</p>
       <p className="lead">{p.description}</p>
       <Gallery

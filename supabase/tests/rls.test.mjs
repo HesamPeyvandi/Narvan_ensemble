@@ -34,6 +34,10 @@ await assert.rejects(db.query("select * from admins"));
 await as("authenticated", other);
 await assert.rejects(db.query(add));
 await assert.rejects(db.query("insert into storage.objects values ('media')"));
+for (const sql of ["update performances set title = 'hacked' returning 1", "delete from performances returning 1"]) {
+  assert.equal((await db.query(sql)).rows.length, 0);
+}
+await assert.rejects(db.query(`insert into admins values ('${other}')`));
 await as("authenticated", admin);
 await db.query(add);
 await db.query("insert into storage.objects values ('media')");

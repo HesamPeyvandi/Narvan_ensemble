@@ -4,13 +4,13 @@
 
 <br>
 
-![Phase](https://img.shields.io/badge/phase-5%20%E2%80%94%20visual%20polish-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
+![Phase](https://img.shields.io/badge/phase-6%20%E2%80%94%20testing%20%26%20security-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
 ![Next.js](https://img.shields.io/badge/Next.js-16-1B2A1F?style=for-the-badge&logo=nextdotjs&logoColor=F8F4E9)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-1B2A1F?style=for-the-badge&logo=typescript&logoColor=F8F4E9)
 ![Supabase](https://img.shields.io/badge/Supabase-ready-1B2A1F?style=for-the-badge&logo=supabase&logoColor=F8F4E9)
 ![RTL](https://img.shields.io/badge/RTL-Persian--first-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
 
-<img src="docs/assets/divider.svg" alt="" width="100%">
+<img src="docs/assets/divider.svg" alt="" width="45%">
 
 </div>
 
@@ -26,7 +26,7 @@
 > شاخه در امید؛
 > همچو نارون**
 
-<div align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></div>
+<div align="center"><img src="docs/assets/divider.svg" alt="" width="45%"></div>
 
 <p align="center"><img src="docs/assets/h-team.svg" alt="اعضای گروه" width="100%"></p>
 <p align="center"><img src="docs/assets/team.svg" alt="هفت عضو گروه نارون و سازهایشان" width="100%"></p>
@@ -48,7 +48,7 @@
 
 <p align="center"><img src="docs/assets/showcase.svg" alt="پیش‌نمایش متحرک سایت" width="100%"><br><sub>فاز ۳، با محتوای نمونه‌ی موقت</sub></p>
 
-<div align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></div>
+<div align="center"><img src="docs/assets/divider.svg" alt="" width="45%"></div>
 
 <p align="center"><img src="docs/assets/h-parts.svg" alt="بخش‌های سایت" width="100%"></p>
 
@@ -69,7 +69,7 @@
 - **امنیت:** احراز هویت Supabase، سیاست‌های RLS، بدون ثبت‌نام عمومی، بدون افشای کلیدهای حساس
 - **قابل‌حمل:** فرانت‌اند، دیتابیس، احراز هویت و فایل‌ها از هم مستقل‌اند؛ وابستگی غیرضروری به Vercel ندارد
 
-<div align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></div>
+<div align="center"><img src="docs/assets/divider.svg" alt="" width="45%"></div>
 
 <p align="center"><img src="docs/assets/h-admin.svg" alt="پنل مدیریت" width="100%"></p>
 <p align="center"><img src="docs/assets/flow.svg" alt="تغییرات پنل بدون بیلد مجدد در سایت دیده می‌شود" width="100%"></p>
@@ -132,10 +132,13 @@ npm run dev
 سپس `http://localhost:3000` را باز کنید. برای Supabase: فایل `.env.example` را به `.env.local` کپی و پر کنید، SQL داخل `supabase/migrations` را اجرا کنید و سپس `npm run test:db` و `npm run check:backend` را بزنید.
 
 <p align="center"><img src="docs/assets/h-sec.svg" alt="امنیت" width="100%"></p>
+<p align="center"><img src="docs/assets/tests.svg" alt="بررسی‌های امنیتی" width="100%"></p>
+
+`npm test`
 
 کلید `service-role` و هر رمز یا توکنی هرگز در مخزن قرار نمی‌گیرد. تنظیمات از طریق متغیرهای محیطی و فایل `.env.example` (فقط نام و مقدار نمونه) مدیریت می‌شود.
 
-<div align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></div>
+<div align="center"><img src="docs/assets/divider.svg" alt="" width="45%"></div>
 
 <p align="center">
 طراحی و توسعه: <b>حسام پیوندی</b><br>

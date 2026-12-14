@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PerformanceList } from "@/components/Cards";
-import { Spaced } from "@/components/Spaced";
 import { getPerformances } from "@/lib/data";
 
 export const metadata = { title: "اجراها" };
@@ -16,7 +15,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
   ] as const;
   return (
     <section className="wrap page">
-      <h1><Spaced text="آرشیو اجراها" /></h1>
+      <h1>آرشیو اجراها</h1>
       <nav className="filters" aria-label="فیلتر اجراها">
         <Link href="/performances">همه</Link>
         {filters.flatMap(([k, values]) => values.map((v) => (

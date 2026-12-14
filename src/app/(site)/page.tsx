@@ -1,10 +1,10 @@
 import { Divider } from "@/components/Divider";
 import { VideoFrame } from "@/components/VideoFrame";
 import { instagram, sampleText } from "@/lib/sample";
+import { Typewriter } from "@/components/Typewriter";
 import Link from "next/link";
 import { Fragment } from "react";
 import { MemberList, PerformanceList } from "@/components/Cards";
-import { Spaced } from "@/components/Spaced";
 import { getMembers, getPerformances, getSections, getVideos, imageUrl } from "@/lib/data";
 import { site } from "@/lib/site";
 
@@ -18,8 +18,8 @@ export default async function Home() {
       return (
         <section key={key} className="wrap hero">
           <div>
-            <h1><Spaced text={c.title || site.name} role="display" /></h1>
-            <p className="slogan">{slogan.split(/(?<=[،؛])\s*/).map((l) => <span key={l}>{l} </span>)}</p>
+            <h1>{c.title || site.name}</h1>
+            <Typewriter text={slogan} />
             {c.supporting && <p>{c.supporting}</p>}
           </div>
           <div className="arch">
@@ -33,7 +33,7 @@ export default async function Home() {
       <Fragment key={key}>
       {i > 0 && <Divider />}
       <section id={key} className={`wrap block block-${key}`}>
-        <h2><Spaced text={c.title || titles[key] || key} /></h2>
+        <h2>{c.title || titles[key] || key}</h2>
         {key === "members" ? (
           <><MemberList members={members.filter((m) => m.is_featured)} /><Link href="/members">همه‌ی اعضا</Link></>
         ) : key === "performances" ? (

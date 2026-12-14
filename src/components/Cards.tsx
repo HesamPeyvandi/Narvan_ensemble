@@ -1,3 +1,4 @@
+import { Reveal } from "./Reveal";
 import Link from "next/link";
 import { imageUrl, type Member, type Performance } from "@/lib/data";
 import { faDate } from "@/lib/format";
@@ -7,12 +8,13 @@ export function MemberList({ members }: { members: Member[] }) {
   return (
     <ul className="members">
       {members.map((m) => (
-        <li key={m.id} className="reveal">
-          <div className="arch">{m.photo_path ? <img src={imageUrl(m.photo_path)} alt={m.full_name} loading="lazy" /> : <span className="initial" aria-hidden="true">{m.full_name.slice(0, 1)}</span>}</div>
-          <h3>{m.full_name}</h3>
-          <p>{[m.instrument, m.role_title].filter(Boolean).join("، ")}</p>
-          {m.bio && <p>{m.bio}</p>}
-        </li>
+        <Reveal key={m.id} id={m.id}>
+          <Link href={`/members/${m.id}`}>
+            <div className="arch">{m.photo_path ? <img src={imageUrl(m.photo_path)} alt="" loading="lazy" /> : <img className="mark" src="/images/logo.png" alt="" />}</div>
+            <h3>{m.full_name}</h3>
+            <p>{m.instrument}</p>
+          </Link>
+        </Reveal>
       ))}
     </ul>
   );
@@ -23,7 +25,7 @@ export function PerformanceList({ items }: { items: Performance[] }) {
   return (
     <ol className="shows">
       {items.map((p) => (
-        <li key={p.id} className="reveal">
+        <li key={p.id}>
           <Link href={`/performances/${p.slug}`}>
             <time dateTime={p.performed_on}>{faDate(new Date(p.performed_on))}</time>
             <h3>{p.title}</h3>

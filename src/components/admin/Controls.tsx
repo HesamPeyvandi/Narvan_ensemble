@@ -20,7 +20,7 @@ async function upload(file: File) {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 10485760) throw new Error("فقط JPG، PNG یا WebP تا ۱۰ مگابایت");
   const path = `${crypto.randomUUID()}.${file.type.split("/")[1]}`;
   const { error } = await createClient().storage.from("media").upload(path, file);
-  if (error) throw new Error("آپلود ناموفق بود");
+  if (error) throw new Error(`آپلود ناموفق بود: ${error.message}`);
   return path;
 }
 

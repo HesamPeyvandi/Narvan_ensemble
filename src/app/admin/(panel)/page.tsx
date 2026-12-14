@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Submit } from "@/components/admin/Controls";
+import { importMembers } from "@/lib/admin/actions";
 import { Icon } from "@/components/admin/Icon";
 import { requireAdmin } from "@/lib/admin/auth";
 import { faNumber } from "@/lib/format";
@@ -24,6 +26,11 @@ export default async function Dashboard() {
           <Link className="ghost" href="/admin/settings/true">تنظیمات سایت</Link>
         </div>
       </div>
+      <form className="card" action={importMembers}>
+        <h2>اعضای گروه</h2>
+        <p>نوازنده‌هایی که هنوز ثبت نشده‌اند با یک کلیک اضافه می‌شوند.</p>
+        <Submit>افزودن هفت عضو گروه</Submit>
+      </form>
     </>
   );
 }

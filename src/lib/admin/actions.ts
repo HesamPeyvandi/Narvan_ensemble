@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { aparatHash } from "@/lib/aparat";
+import { sampleMembers } from "@/lib/sample";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "./auth";
 import { entities, type Field } from "./config";
@@ -73,4 +74,16 @@ export async function removeMedia(performance: string, id: string) {
   const { data } = await db.from("media_items").delete().eq("id", id).select();
   if (data?.[0]?.storage_path) await db.storage.from("media").remove([data[0].storage_path]);
   redirect(`/admin/performances/${performance}?${data?.length ? "ok" : "error"}=1`);
+}
+
+export async function importMembers() {
+  const db = await requireAdmin();
+  const { data, error } = await db.from("members").select("full_name");
+  if (error) redirect("/admin/members");
+  const have = new Set(data.map((m) => m.full_name));
+  const missing = sampleMembers.filter((m) => !have.has(m.full_name)).map((m, i) => ({
+    full_name: m.full_name, instrument: m.instrument, sort_order: have.size + i + 1, is_published: true, is_featured: true,
+  }));
+  if (missing.length) await db.from("members").insert(missing);
+  redirect("/admin/members?ok=1");
 }

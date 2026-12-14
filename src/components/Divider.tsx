@@ -6,7 +6,11 @@ export function Divider() {
   useEffect(() => {
     const el = ref.current!;
     el.classList.add("armed");
-    const io = new IntersectionObserver(([e]) => el.classList.toggle("in", e.isIntersecting), { threshold: 0.6 });
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      el.classList.add("in");
+      io.disconnect();
+    }, { threshold: 0.6 });
     io.observe(el);
     return () => io.disconnect();
   }, []);

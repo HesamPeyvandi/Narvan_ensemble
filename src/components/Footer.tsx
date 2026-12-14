@@ -1,4 +1,3 @@
-import { Spaced } from "@/components/Spaced";
 import { getSettings } from "@/lib/data";
 import { instagram } from "@/lib/sample";
 import { site } from "@/lib/site";
@@ -12,7 +11,7 @@ export async function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <h2><Spaced text={s.title || site.name} /></h2>
+        <h2>{s.title || site.name}</h2>
         <p>{site.slogan}</p>
         <ul className="contacts">{links.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
       </div>
