@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { aparatHash } from "@/lib/aparat";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "./auth";
 import { entities, type Field } from "./config";
@@ -58,9 +59,12 @@ export async function remove(slug: string, id: string) {
 export async function saveMedia(performance: string, id: string | null, form: FormData) {
   const db = await requireAdmin();
   const values = { caption: String(form.get("caption") ?? ""), category_id: String(form.get("category_id") || "") || null, sort_order: Number(form.get("sort_order")) || 0 };
+  const link = String(form.get("url") ?? "");
+  const hash = aparatHash(link);
+  if (!id && !hash && !link.startsWith("https://")) redirect(`/admin/performances/${performance}?error=1`);
   const { error } = id
     ? await db.from("media_items").update(values).eq("id", id)
-    : await db.from("media_items").insert({ ...values, performance_id: performance, kind: "video_link", external_url: String(form.get("url")) });
+    : await db.from("media_items").insert({ ...values, performance_id: performance, kind: "video_link", external_url: hash ? `https://www.aparat.com/v/${hash}` : link });
   redirect(`/admin/performances/${performance}?${error ? "error" : "ok"}=1`);
 }
 

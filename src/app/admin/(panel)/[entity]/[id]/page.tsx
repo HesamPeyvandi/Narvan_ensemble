@@ -58,7 +58,7 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
             <div key={m?.id ?? "video"} >
               <form action={saveMedia.bind(null, id, m?.id ?? null)} >
                 {m?.storage_path && <img src={imageUrl(m.storage_path)} alt="" />}
-                {m ? m.external_url && <span dir="ltr">{m.external_url}</span> : <input name="url" type="url" pattern="https://.*" placeholder="https:// لینک ویدیو" required dir="ltr" />}
+                {m ? m.external_url && <span dir="ltr">{m.external_url}</span> : <textarea name="url" rows={3} placeholder="کد امبد آپارات (iframe یا script) یا لینک ویدیو" required dir="ltr" />}
                 <input name="caption" defaultValue={m?.caption} placeholder="زیرنویس" />
                 <select name="category_id" defaultValue={m?.category_id ?? ""}><option value="">دسته</option>{mediaCats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
                 <input name="sort_order" type="number" defaultValue={m?.sort_order ?? 0} aria-label="ترتیب" />

@@ -94,3 +94,19 @@ dialog img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}
   .slogan span:nth-child(3){animation-delay:.9s}
   @keyframes in{from{opacity:0;transform:translateY(1rem)}}
 }
+.block h2{text-align:center}
+.block h2::before{content:"";display:block;width:7rem;height:3.4rem;margin:0 auto var(--space-1);background:#7F79BB;mask:url(/images/ornaments/crown.png) center/contain no-repeat}
+.block-intro,.block-sponsorship,.block-contact{text-align:center}
+.block .lead{margin-inline:auto}
+.divider{background:#7F79BB}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:var(--space-3);margin-block:var(--space-3)}
+.vframe{position:relative;width:100%;max-width:52rem;margin:var(--space-3) auto;padding:1.4rem;background:var(--ink);border-radius:1.2rem;color:var(--cream);text-align:center;box-shadow:0 1.5rem 3rem #1b2a1f33}
+.vframe .screen{aspect-ratio:16/9;border:2px solid var(--brick);outline:1px solid #7F79BB;outline-offset:5px;border-radius:.4rem;overflow:hidden;display:grid;place-items:center;background:#0d150f}
+.vframe iframe{width:100%;height:100%;border:0}
+.vframe figcaption{margin-top:var(--space-2)}
+.corner{position:absolute;width:3.8rem;height:3.6rem;background:#b9b4e6;mask:url(/images/ornaments/corner.png) center/contain no-repeat;z-index:1;pointer-events:none}
+.tl{top:.2rem;left:.2rem}.tr{top:.2rem;right:.2rem;scale:-1 1}.bl{bottom:.2rem;left:.2rem;scale:1 -1}.br{bottom:.2rem;right:.2rem;scale:-1}
+.ornate::after{content:"";display:block;width:6rem;height:3rem;margin:var(--space-3) auto 0;background:#7F79BB;mask:url(/images/ornaments/lotus.png) center/contain no-repeat}
+.insta{display:inline-block;margin-top:var(--space-2);padding:.5rem 1.5rem;border:1px solid #7F79BB;border-radius:2rem;text-decoration:none}
+.insta:hover{background:#7F79BB;color:#fff}
+.shows li{text-align:start}

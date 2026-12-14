@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
+import { VideoFrame } from "@/components/VideoFrame";
 import { Spaced } from "@/components/Spaced";
 import { getMedia, getPerformances, imageUrl } from "@/lib/data";
 import { faDate } from "@/lib/format";
@@ -18,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         photos={media.filter((m) => m.kind === "photo").map((m) => ({ id: m.id, src: imageUrl(m.storage_path!), caption: m.caption }))}
       />
       {media.filter((m) => m.kind === "video_link").map((m) => (
-        <p key={m.id}><a href={m.external_url!} target="_blank" rel="noreferrer">تماشای ویدیو: {m.caption || p.title}</a></p>
+        <VideoFrame key={m.id} url={m.external_url} title={m.caption || p.title} />
       ))}
     </article>
   );
