@@ -1,3 +1,4 @@
+import { JalaliDate } from "@/components/admin/JalaliDate";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Delete, GalleryUpload, ImageField, Submit } from "@/components/admin/Controls";
@@ -31,6 +32,7 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
           : f.type === "image" ? <ImageField name={f.name} initial={v} base={imageUrl("")} />
           : f.type === "category" ? <select name={f.name} defaultValue={v}><option value="">بدون دسته</option>{cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
           : f.type === "checkbox" ? <input type="checkbox" name={f.name} defaultChecked={Boolean(v)} />
+          : f.type === "date" ? <JalaliDate name={f.name} initial={v} />
           : <input name={f.name} type={f.type ?? "text"} defaultValue={v} required={f.required} />}
       </label>
     );

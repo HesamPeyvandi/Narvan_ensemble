@@ -13,7 +13,7 @@ export const entities: Record<string, Entity> = {
     { name: "photo_path", label: "عکس", type: "image" }, sort, ...flags] },
   performances: { table: "performances", label: "اجراها", title: "title", order: "performed_on", fields: [
     { name: "title", label: "عنوان", required: true }, { name: "slug", label: "نشانی انگلیسی (اختیاری)" },
-    { name: "performed_on", label: "تاریخ (میلادی)", type: "date", required: true }, { name: "venue", label: "محل" }, { name: "city", label: "شهر" },
+    { name: "performed_on", label: "تاریخ اجرا", type: "date", required: true }, { name: "venue", label: "محل" }, { name: "city", label: "شهر" },
     { name: "description", label: "توضیحات", type: "textarea" }, { name: "extra", label: "اطلاعات بیشتر", type: "textarea" },
     { name: "category_id", label: "دسته", type: "category" }, { name: "poster_path", label: "پوستر", type: "image" }, ...flags] },
   categories: { table: "performance_categories", label: "دسته‌ی اجراها", title: "name", order: "name", fields: [name] },
@@ -22,7 +22,7 @@ export const entities: Record<string, Entity> = {
     fields: [sort, { name: "is_visible", label: "نمایش داده شود", type: "checkbox" }],
     json: { column: "content", fields: [{ name: "title", label: "عنوان" }, { name: "text", label: "متن", type: "textarea" },
       { name: "slogan", label: "شعار (هیرو)" }, { name: "supporting", label: "متن کمکی (هیرو)" },
-      { name: "image", label: "عکس (هیرو)", type: "image" }, { name: "position", label: "نقطه‌ی تمرکز عکس، مثل 50% 60%" }] } },
+      { name: "image", label: "عکس (هیرو)", type: "image" }, { name: "video", label: "ویدیوی هیرو (لینک https فایل MP4، اختیاری)" }, { name: "position", label: "نقطه‌ی تمرکز عکس، مثل 50% 60%" }] } },
   settings: { table: "site_settings", label: "تنظیمات", title: "id", order: "id", fixed: true, fields: [],
     json: { column: "data", fields: [{ name: "title", label: "عنوان سایت" }, { name: "description", label: "توضیح سایت", type: "textarea" },
       { name: "logo", label: "لوگو", type: "image" }, { name: "favicon", label: "آیکون مرورگر (PNG)", type: "image" },

@@ -8,7 +8,7 @@ export function MemberList({ members }: { members: Member[] }) {
     <ul className="members">
       {members.map((m) => (
         <li key={m.id} className="reveal">
-          <div className="arch">{m.photo_path && <img src={imageUrl(m.photo_path)} alt={m.full_name} loading="lazy" />}</div>
+          <div className="arch">{m.photo_path ? <img src={imageUrl(m.photo_path)} alt={m.full_name} loading="lazy" /> : <span className="initial" aria-hidden="true">{m.full_name.slice(0, 1)}</span>}</div>
           <h3>{m.full_name}</h3>
           <p>{[m.instrument, m.role_title].filter(Boolean).join("، ")}</p>
           {m.bio && <p>{m.bio}</p>}

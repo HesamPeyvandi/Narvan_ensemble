@@ -72,9 +72,25 @@ dialog::backdrop{background:#000c}
 .contacts{display:flex;flex-wrap:wrap;gap:var(--space-2);padding:0;list-style:none}
 .divider{aspect-ratio:1600/162;max-width:52rem;background:var(--brick);mask:url(/images/section-divider.png) center/contain no-repeat}
 @media (max-width:40rem){.brand{font-size:1.1rem}.header{justify-content:center}}
+.divider-box{padding-block:var(--space-2)}
+.divider{margin-inline:auto;width:100%;touch-action:pan-y}
+dialog img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+.header{position:sticky;top:0;z-index:4;width:100%;padding-inline:max(1.25rem,calc((100% - 76rem)/2));background:#f8f4e9e6;backdrop-filter:blur(10px)}
+.arch{position:relative}
+.arch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.initial{display:grid;place-items:center;height:100%;font-family:var(--font-display);font-size:6rem;color:var(--turquoise)}
+.members li{transition:translate .35s}
+.shows a{transition:padding .3s}
+.members li:hover{translate:0 -.5rem}
+.shows a:hover{padding-inline-start:1rem}
+@media (prefers-reduced-motion:reduce){.arch video{display:none}}
 @media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .divider{animation:unfold both;animation-timeline:view();animation-range:entry 10% cover 40%}
-    @keyframes unfold{from{clip-path:inset(0 50%);opacity:0;scale:.9}to{clip-path:inset(0 0)}}
-  }
+  .divider-box.armed .divider{clip-path:inset(0 50%);opacity:0;transition:clip-path 1.4s cubic-bezier(.6,0,.2,1),opacity .5s}
+  .divider-box.armed.in .divider{clip-path:inset(0 0);opacity:1}
+  .page-in{animation:in .6s ease backwards}
+  .hero h1,.slogan span{animation:in .9s ease both}
+  .slogan span:nth-child(1){animation-delay:.3s}
+  .slogan span:nth-child(2){animation-delay:.6s}
+  .slogan span:nth-child(3){animation-delay:.9s}
+  @keyframes in{from{opacity:0;transform:translateY(1rem)}}
 }

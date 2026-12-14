@@ -1,3 +1,4 @@
+import { Divider } from "@/components/Divider";
 import Link from "next/link";
 import { Fragment } from "react";
 import { MemberList, PerformanceList } from "@/components/Cards";
@@ -21,13 +22,14 @@ export default async function Home() {
           </div>
           <div className="arch">
             <img src={c.image ? imageUrl(c.image) : "/images/hero.webp"} style={{ objectPosition: c.position }} alt="اعضای گروه نارون" />
+            {/^https:\/\//.test(c.video ?? "") && <video src={c.video} autoPlay muted loop playsInline aria-hidden="true" />}
           </div>
         </section>
       );
     }
     return (
       <Fragment key={key}>
-      {i > 0 && <div className="wrap divider" aria-hidden="true" />}
+      {i > 0 && <Divider />}
       <section id={key} className={`wrap block block-${key}`}>
         <h2><Spaced text={c.title || titles[key] || key} /></h2>
         {key === "members" ? (

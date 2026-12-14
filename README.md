@@ -4,7 +4,7 @@
 
 <br>
 
-![Phase](https://img.shields.io/badge/phase-4%20%E2%80%94%20admin%20panel-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
+![Phase](https://img.shields.io/badge/phase-5%20%E2%80%94%20visual%20polish-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
 ![Next.js](https://img.shields.io/badge/Next.js-16-1B2A1F?style=for-the-badge&logo=nextdotjs&logoColor=F8F4E9)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-1B2A1F?style=for-the-badge&logo=typescript&logoColor=F8F4E9)
 ![Supabase](https://img.shields.io/badge/Supabase-ready-1B2A1F?style=for-the-badge&logo=supabase&logoColor=F8F4E9)
@@ -27,6 +27,9 @@
 > همچو نارون**
 
 <div align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></div>
+
+<p align="center"><img src="docs/assets/h-team.svg" alt="اعضای گروه" width="100%"></p>
+<p align="center"><img src="docs/assets/team.svg" alt="هفت عضو گروه نارون و سازهایشان" width="100%"></p>
 
 <p align="center"><img src="docs/assets/h-shots.svg" alt="تصاویر" width="100%"></p>
 
