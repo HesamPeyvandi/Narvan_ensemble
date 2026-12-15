@@ -4,24 +4,34 @@ import { useEffect, useState } from "react";
 export function Typewriter({ text }: { text: string }) {
   const lines = text.split(/(?<=[،؛])\s*/);
   const total = lines.join("").length;
-  const [n, setN] = useState(total); // بدون جاوااسکریپت متن کامل دیده می‌شود
+  const [n, setN] = useState(0);
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(total);
+      return;
+    }
     let i = 0;
     let t: ReturnType<typeof setTimeout>;
+    let stopped = false;
     const step = () => {
+      if (stopped) return;
       setN(i);
       const done = i >= total;
       const wait = done ? 4000 : 110;
       i = done ? 0 : i + 1;
       t = setTimeout(step, wait);
     };
-    step();
-    return () => clearTimeout(t);
+    // تایپ فقط بعد از آماده شدن فونت اصلی شروع می‌شود
+    Promise.race([document.fonts.load('400 1em Ray'), new Promise((r) => setTimeout(r, 2500))]).then(step);
+    return () => {
+      stopped = true;
+      clearTimeout(t);
+    };
   }, [total]);
   let used = 0;
   return (
     <p className="slogan" aria-label={text}>
+      <noscript><style>{".slogan>span>span{visibility:visible!important}"}</style></noscript>
       {lines.map((line) => {
         const start = used;
         used += line.length;

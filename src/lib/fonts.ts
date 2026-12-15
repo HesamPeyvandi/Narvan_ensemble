@@ -18,7 +18,7 @@ export const defaultTypography: Typography = {
 export const fontFaceCss = Object.values(fontRegistry)
   .flatMap((f) =>
     f.weights.map(
-      (w) => `@font-face{font-family:"${f.family}";src:url(${f.dir}/${w}.woff2) format("woff2");font-weight:${f.weights.length === 1 ? "100 950" : w};font-display:swap}`,
+      (w) => `@font-face{font-family:"${f.family}";src:url(${f.dir}/${w}.woff2) format("woff2");font-weight:${f.weights.length === 1 ? "100 950" : w};font-display:block}`,
     ),
   )
   .join("");
@@ -30,4 +30,10 @@ export function typographyVars(t: Typography): Record<string, string> {
       [`--weight-${role}`, String(t[role].weight)],
     ]),
   );
+}
+
+// فایل فونت‌های بالای صفحه که باید قبل از هر چیز دانلود شوند
+export function criticalFonts(t: Typography) {
+  const urls = (["display", "heading", "body"] as const).map((r) => `${fontRegistry[t[r].font].dir}/${t[r].weight}.woff2`);
+  return [...new Set(urls)];
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import { defaultTypography, fontFaceCss, typographyVars } from "@/lib/fonts";
+import { criticalFonts, defaultTypography, fontFaceCss, typographyVars } from "@/lib/fonts";
 import { getSettings, imageUrl } from "@/lib/data";
 import { site, siteUrl } from "@/lib/site";
 import { readFileSync } from "node:fs";
@@ -29,6 +29,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   }
   return (
     <html lang="fa" dir="rtl" style={typographyVars(typography) as CSSProperties}>
+      <head>
+        {criticalFonts(typography).map((href) => <link key={href} rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={href} />)}
+      </head>
       <body>
         <style dangerouslySetInnerHTML={{ __html: fontFaceCss + readFileSync(join(process.cwd(), "src/styles/globals.css"), "utf8") }} />
         {children}

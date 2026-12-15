@@ -4,6 +4,7 @@ import { instagram, sampleText } from "@/lib/sample";
 import { Typewriter } from "@/components/Typewriter";
 import Link from "next/link";
 import { Fragment } from "react";
+import { preload } from "react-dom";
 import { MemberList, PerformanceList } from "@/components/Cards";
 import { getMembers, getPerformances, getSections, getVideos, imageUrl } from "@/lib/data";
 import { site } from "@/lib/site";
@@ -15,6 +16,8 @@ export default async function Home() {
   return sections.map(({ key, content: c }, i) => {
     if (key === "hero") {
       const slogan = c.slogan || site.slogan;
+      const heroSrc = c.image ? imageUrl(c.image) : "/images/hero.webp";
+      preload(heroSrc, { as: "image", fetchPriority: "high" });
       return (
         <section key={key} className="wrap hero">
           <div>
@@ -23,7 +26,7 @@ export default async function Home() {
             {c.supporting && <p>{c.supporting}</p>}
           </div>
           <div className="arch">
-            <img src={c.image ? imageUrl(c.image) : "/images/hero.webp"} style={{ objectPosition: c.position }} alt="اعضای گروه نارون" />
+            <img src={heroSrc} fetchPriority="high" style={{ objectPosition: c.position }} alt="اعضای گروه نارون" />
             {/^https:\/\//.test(c.video ?? "") && <video src={c.video} autoPlay muted loop playsInline aria-hidden="true" />}
           </div>
         </section>

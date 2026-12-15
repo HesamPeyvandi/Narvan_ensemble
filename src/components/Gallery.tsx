@@ -6,7 +6,7 @@ export function Gallery({ photos }: { photos: { id: string; src: string; caption
   const [i, setI] = useState(0);
   const start = useRef(0);
   const go = (n: number) => setI((n + photos.length) % photos.length);
-  if (!photos.length) return <p className="empty">[عکسی برای این اجرا ثبت نشده است]</p>;
+  if (!photos.length) return null;
   return (
     <>
       <div className="gallery">
