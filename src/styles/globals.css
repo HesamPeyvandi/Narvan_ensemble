@@ -155,7 +155,7 @@ main{overflow-x:clip}
 @media (max-width:40rem){.members li,.members li:nth-child(odd):last-child{width:calc(50% - var(--space-2)/2)}}
 .divider{max-width:32rem;background:#3f7a52}
 .orn.line{background:#3f7a52}
-.hero .arch,.members .arch{box-shadow:0 1.2rem 2.2rem -.4rem #1b2a1f59,0 .3rem .8rem #1b2a1f26}
+.hero .arch,.members .arch{box-shadow:0 .6rem 1.5rem -.3rem #1b2a1f2e,0 .15rem .4rem #1b2a1f14}
 .members .arch{transition:box-shadow .35s}
-.members a:hover .arch{box-shadow:0 2rem 3rem -.5rem #1b2a1f66}
+.members a:hover .arch{box-shadow:0 .9rem 1.9rem -.4rem #1b2a1f3d}
 .divider,.orn.line{background:var(--turquoise)}

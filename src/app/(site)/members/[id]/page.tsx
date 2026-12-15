@@ -19,7 +19,7 @@ export default async function Page({ params }: Props) {
   return (
     <article className="wrap profile">
       <div className="portrait">
-        {["tl", "tr", "bl", "br"].map((c) => <i key={c} className={`corner ${c}`} aria-hidden="true" />)}
+        {["tl", "tr"].map((c) => <i key={c} className={`corner ${c}`} aria-hidden="true" />)}
         <div className="arch">{m.photo_path ? <img src={imageUrl(m.photo_path)} alt={m.full_name} /> : <img className="mark" src="/images/logo.png" alt="" />}</div>
       </div>
       <div className="about">
