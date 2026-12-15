@@ -3,7 +3,7 @@ import { sampleMembers, samplePerformances, sampleSections } from "./sample";
 import { supabaseEnv } from "./supabase/env";
 
 export type Member = { id: string; full_name: string; instrument: string; role_title: string; bio: string; extra?: string; photo_path: string | null; is_featured: boolean };
-export type Performance = { id: string; slug: string; title: string; performed_on: string; venue: string; city: string; description: string; poster_path: string | null; is_featured: boolean; performance_categories: { name: string } | null };
+export type Performance = { id: string; slug: string; title: string; performed_on: string; venue: string; city: string; description: string; extra?: string; poster_path: string | null; is_featured: boolean; performance_categories: { name: string } | null };
 export type Media = { id: string; kind: "photo" | "video_link"; storage_path: string | null; external_url: string | null; caption: string; media_categories: { name: string } | null };
 export type Section = { key: string; content: Record<string, string> };
 

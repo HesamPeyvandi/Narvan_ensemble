@@ -159,3 +159,4 @@ main{overflow-x:clip}
 .members .arch{transition:box-shadow .35s}
 .members a:hover .arch{box-shadow:0 .9rem 1.9rem -.4rem #1b2a1f3d}
 .divider,.orn.line{background:var(--turquoise)}
+.lead,.multiline,.about p{white-space:pre-line}

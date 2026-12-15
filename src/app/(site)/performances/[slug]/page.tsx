@@ -20,13 +20,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <article className="wrap page">
       <h1>{p.title}</h1>
       <p>{[faDate(new Date(p.performed_on)), p.venue, p.city].filter(Boolean).join("، ")}</p>
-      <p className="lead">{p.description}</p>
-      <Gallery
-        photos={media.filter((m) => m.kind === "photo").map((m) => ({ id: m.id, src: imageUrl(m.storage_path!), caption: m.caption }))}
-      />
       {media.filter((m) => m.kind === "video_link").map((m) => (
         <VideoFrame key={m.id} url={m.external_url} title={m.caption || p.title} />
       ))}
+      <p className="lead">{p.description}</p>
+      {p.extra && <p className="multiline">{p.extra}</p>}
+      <Gallery
+        photos={media.filter((m) => m.kind === "photo").map((m) => ({ id: m.id, src: imageUrl(m.storage_path!), caption: m.caption }))}
+      />
     </article>
   );
 }
