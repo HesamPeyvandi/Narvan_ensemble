@@ -60,3 +60,11 @@
 }
 .del summary{display:inline-flex;list-style:none;margin-bottom:.75rem}
 .del summary::-webkit-details-marker{display:none}
+.row-item{display:flex;align-items:center;gap:1rem;padding:.7rem 1rem;margin:0;text-decoration:none}
+.items li{position:relative;list-style:none}
+.items li.dragging{z-index:5}
+.items li.dragging .card{box-shadow:0 1rem 2rem -.4rem #1b2a1f55;transform:scale(1.02)}
+.handle{cursor:grab;touch-action:none;font-size:1.4rem;line-height:1;padding:.4rem .6rem!important;border:0!important}
+.handle:active{cursor:grabbing}
+.items .card{transition:box-shadow .25s,transform .25s}
+.items[hidden]{display:none}

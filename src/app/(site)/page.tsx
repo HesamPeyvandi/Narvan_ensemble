@@ -1,4 +1,5 @@
 import { Divider } from "@/components/Divider";
+import { Upcoming } from "@/components/Upcoming";
 import { VideoFrame } from "@/components/VideoFrame";
 import { instagram, sampleText } from "@/lib/sample";
 import { Typewriter } from "@/components/Typewriter";
@@ -6,13 +7,13 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { preload } from "react-dom";
 import { MemberList, PerformanceList } from "@/components/Cards";
-import { getMembers, getPerformances, getSections, getVideos, imageUrl } from "@/lib/data";
+import { getMembers, getPerformances, getSections, getUpcoming, getVideos, imageUrl } from "@/lib/data";
 import { site } from "@/lib/site";
 
-const titles: Record<string, string> = { intro: "درباره‌ی نارون", members: "اعضای گروه", performances: "اجراهای منتخب", sponsorship: "حمایت و همکاری", contact: "تماس با ما" };
+const titles: Record<string, string> = { intro: "درباره‌ی نارون", members: "اعضای گروه", upcoming: "اجراهای پیشِ رو", performances: "اجراهای منتخب", sponsorship: "حمایت و همکاری", contact: "تماس با ما" };
 
 export default async function Home() {
-  const [sections, members, shows, videos] = await Promise.all([getSections(), getMembers(), getPerformances(), getVideos()]);
+  const [sections, members, shows, videos, upcoming] = await Promise.all([getSections(), getMembers(), getPerformances(), getVideos(), getUpcoming()]);
   return sections.map(({ key, content: c }, i) => {
     if (key === "hero") {
       const slogan = c.slogan || site.slogan;
@@ -32,6 +33,7 @@ export default async function Home() {
         </section>
       );
     }
+    if (key === "upcoming" && !upcoming.length) return null;
     return (
       <Fragment key={key}>
       {i > 0 && <Divider />}
@@ -39,10 +41,12 @@ export default async function Home() {
         <h2>{c.title || titles[key] || key}</h2>
         {key === "members" ? (
           <><MemberList members={members.filter((m) => m.is_featured)} /></>
+        ) : key === "upcoming" ? (
+          <Upcoming events={upcoming} />
         ) : key === "performances" ? (
           <><PerformanceList items={shows.filter((s) => s.is_featured)} />
           <div className="videos">
-            {(videos.length ? videos : [null]).map((v) => <VideoFrame key={v?.id ?? "sample"} url={v?.external_url ?? null} title={v?.caption || "گزیده‌ی اجرا"} />)}
+            {(videos.length ? videos : [null]).map((v) => <VideoFrame key={v?.id ?? "sample"} url={v?.external_url ?? null} title={v?.performances?.title ? (v.caption ? `${v.performances.title} — ${v.caption}` : v.performances.title) : v?.caption || "گزیده‌ی اجرا"} />)}
           </div><Link href="/performances">آرشیو اجراها</Link></>
         ) : (
           <div className={key === "intro" ? "" : "ornate"}>

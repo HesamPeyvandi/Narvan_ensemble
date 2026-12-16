@@ -18,5 +18,5 @@ export const sampleText: Record<string, string> = {
   sponsorship: "[متن نمونه] برای همراهی و حمایت از اجراهای نارون با ما در ارتباط باشید.",
   contact: "برای دعوت به اجرا و همکاری، در اینستاگرام به ما پیام بدهید.",
 };
-export const sampleSections: Section[] = ["hero", "intro", "members", "performances", "sponsorship", "contact"].map((key) => ({ key, content: {} }));
+export const sampleSections: Section[] = ["hero", "intro", "members", "upcoming", "performances", "sponsorship", "contact"].map((key) => ({ key, content: {} }));
 export const instagram = "https://instagram.com/narvan.ensemble";

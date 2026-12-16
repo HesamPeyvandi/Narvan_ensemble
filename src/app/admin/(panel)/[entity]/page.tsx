@@ -1,6 +1,7 @@
 import { Submit } from "@/components/admin/Controls";
 import { importMembers } from "@/lib/admin/actions";
 import { sampleMembers } from "@/lib/sample";
+import { SortableList } from "@/components/admin/SortableList";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
@@ -13,6 +14,7 @@ export default async function List({ params, searchParams }: { params: Promise<{
   if (!e) notFound();
   const db = await requireAdmin();
   const { data, error } = await db.from(e.table).select("*").order(e.order);
+  if (entity === "upcoming" && data) data.forEach((r) => (r.is_published = r.is_published && new Date(r.starts_at) > new Date()));
   return (
     <>
       <div className="head"><h1>{e.label}</h1>{!e.fixed && <Link className="btn" href={`/admin/${entity}/new`}>+ افزودن</Link>}</div>
@@ -25,7 +27,14 @@ export default async function List({ params, searchParams }: { params: Promise<{
           <Submit>ثبت هفت عضو گروه</Submit>
         </form>
       )}
-      <ul className="items">
+      {e.sortable && data && data.length > 1 && (
+        <SortableList slug={entity} items={data.map((r) => {
+          const id = String(r[e.key ?? "id"]);
+          const visible: boolean | undefined = r.is_published ?? r.is_visible;
+          return { id, href: `/admin/${entity}/${id}`, title: entity === "home" ? sectionNames[id] ?? id : r[e.title], image: r.photo_path ? imageUrl(r.photo_path) : null, badge: visible === undefined ? null : visible ? "نمایان" : "پنهان" };
+        })} />
+      )}
+      <ul className="items" hidden={!!e.sortable && (data?.length ?? 0) > 1}>
         {data?.map((r) => {
           const id = String(r[e.key ?? "id"]);
           const title: string = entity === "settings" ? "تنظیمات کلی سایت" : entity === "home" ? sectionNames[id] ?? id : r[e.title];

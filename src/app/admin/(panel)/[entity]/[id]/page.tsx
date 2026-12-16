@@ -21,10 +21,20 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
   }
   const cats = entity === "performances" ? (await db.from("performance_categories").select("*")).data ?? [] : [];
   const mediaCats = entity === "performances" ? (await db.from("media_categories").select("*")).data ?? [] : [];
-  const media = entity === "performances" && id !== "new" ? (await db.from("media_items").select("*").eq("performance_id", id).order("sort_order")).data ?? [] : [];
+  const media = entity === "performances" && id !== "new" ? (await db.from("media_items").select("*").eq("performance_id", id).order("sort_order").order("created_at")).data ?? [] : [];
   const images: string[] = [];
   const field = (f: Field, values: Record<string, any>) => {
     const v = values[f.name] ?? "";
+    if (f.type === "datetime") {
+      const d = v ? new Date(v) : null;
+      const date = d ? d.toLocaleDateString("sv-SE", { timeZone: "Asia/Tehran" }) : "";
+      const time = d ? d.toLocaleTimeString("sv-SE", { timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit" }) : "20:00";
+      return (
+        <div key={f.name} className="field wide">{f.label}
+          <span className="row"><JalaliDate name={f.name + "_date"} initial={date} /><input type="time" name={f.name + "_time"} defaultValue={time} required style={{ width: "8rem" }} /></span>
+        </div>
+      );
+    }
     if (f.type === "image") images.push(v);
     return (
       <label key={f.name} className={f.type === "checkbox" ? "field switch" : f.type === "textarea" || f.type === "image" ? "field wide" : "field"}>{f.label}
@@ -72,7 +82,6 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
                 {m ? m.external_url && <span dir="ltr">{m.external_url}</span> : <textarea name="url" rows={3} placeholder="کد امبد آپارات (iframe یا script) یا لینک ویدیو" required dir="ltr" />}
                 <input name="caption" defaultValue={m?.caption} placeholder="زیرنویس" />
                 <select name="category_id" defaultValue={m?.category_id ?? ""}><option value="">دسته</option>{mediaCats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
-                <input name="sort_order" type="number" defaultValue={m?.sort_order ?? 0} aria-label="ترتیب" />
                 <Submit>{m ? "ذخیره" : "افزودن ویدیو"}</Submit>
               </form>
               {m && <Delete action={removeMedia.bind(null, id, m.id)} />}

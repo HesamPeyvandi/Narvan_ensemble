@@ -6,6 +6,7 @@ const paths: Record<string, string> = {
   "media-categories": "M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5",
   home: "M3 4h18v16H3zM3 9h18M9 9v11",
   settings: "M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0M16 4v4M8 10v4M18 16v4",
+  upcoming: "M7 3v4M17 3v4M3 9h18M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2zM12 13v4l2 1",
   site: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
   logout: "M10 4H4v16h6M16 8l4 4-4 4M20 12H9",
 };

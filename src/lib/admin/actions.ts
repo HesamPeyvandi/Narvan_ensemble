@@ -20,6 +20,7 @@ function read(fields: Field[], form: FormData) {
   return Object.fromEntries(fields.map((f) => {
     const v = String(form.get(f.name) ?? "").trim();
     if (f.type === "checkbox") return [f.name, v === "on"];
+    if (f.type === "datetime") return [f.name, `${form.get(f.name + "_date")}T${form.get(f.name + "_time") || "20:00"}:00+03:30`];
     if (f.type === "number") return [f.name, v === "" ? null : Number(v)];
     if (f.type === "image" || f.type === "category") return [f.name, v || null];
     return [f.name, v];
@@ -31,8 +32,10 @@ export async function save(slug: string, id: string, form: FormData) {
   const e = entities[slug];
   const values: Record<string, unknown> = read(e.fields, form);
   if (e.json) values[e.json.column] = read(e.json.fields, form);
-  if (slug === "members") values.sort_order ??= 0;
-  if (slug === "home") values.sort_order ??= 0;
+  if (slug === "members" && id === "new") {
+    const { data: last } = await db.from("members").select("sort_order").order("sort_order", { ascending: false }).limit(1);
+    values.sort_order = (last?.[0]?.sort_order ?? 0) + 1;
+  }
   if (slug === "performances") values.slug ||= `p-${Date.now()}`;
   const key = e.key ?? "id";
   const q = id === "new" ? db.from(e.table).insert(values) : db.from(e.table).update(values).eq(key, slug === "settings" ? true : id);
@@ -59,13 +62,13 @@ export async function remove(slug: string, id: string) {
 
 export async function saveMedia(performance: string, id: string | null, form: FormData) {
   const db = await requireAdmin();
-  const values = { caption: String(form.get("caption") ?? ""), category_id: String(form.get("category_id") || "") || null, sort_order: Number(form.get("sort_order")) || 0 };
+  const values = { caption: String(form.get("caption") ?? ""), category_id: String(form.get("category_id") || "") || null };
   const link = String(form.get("url") ?? "");
   const hash = aparatHash(link);
   if (!id && !hash && !link.startsWith("https://")) redirect(`/admin/performances/${performance}?error=1`);
   const { error } = id
     ? await db.from("media_items").update(values).eq("id", id)
-    : await db.from("media_items").insert({ ...values, performance_id: performance, kind: "video_link", external_url: hash ? `https://www.aparat.com/v/${hash}` : link });
+    : await db.from("media_items").insert({ ...values, sort_order: 0, performance_id: performance, kind: "video_link", external_url: hash ? `https://www.aparat.com/v/${hash}` : link });
   redirect(`/admin/performances/${performance}?${error ? "error" : "ok"}=1`);
 }
 
@@ -107,4 +110,12 @@ export async function uploadPhoto(slug: string, id: string, form: FormData) {
   const old = before?.[e.photo!];
   if (old) await db.storage.from("media").remove([old]);
   redirect(`${back}?ok=1`);
+}
+
+export async function reorder(slug: string, ids: string[]) {
+  const db = await requireAdmin();
+  const e = entities[slug];
+  if (!e?.sortable) return false;
+  const res = await Promise.all(ids.map((id, i) => db.from(e.table).update({ sort_order: i + 1 }).eq(e.key ?? "id", id).select()));
+  return res.every((r) => !r.error && r.data?.length);
 }

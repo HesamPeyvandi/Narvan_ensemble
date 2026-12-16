@@ -16,6 +16,7 @@ await db.exec(`
 `);
 await db.exec(readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8"));
 
+await db.exec(readFileSync(new URL("../migrations/0002_upcoming.sql", import.meta.url), "utf8"));
 const admin = "00000000-0000-0000-0000-000000000001", other = "00000000-0000-0000-0000-000000000002";
 await db.exec(`
   insert into auth.users values ('${admin}'), ('${other}'); insert into public.admins values ('${admin}');
@@ -26,7 +27,10 @@ const as = async (role, uid = "") => db.exec(`reset role; set test.uid = '${uid}
 const count = async (t) => (await db.query(`select count(*)::int as n from ${t}`)).rows[0].n;
 const add = `insert into members (full_name) values ('x')`;
 
+await db.exec("insert into upcoming_performances (title,starts_at,is_published) values ('a',now(),true),('b',now(),false)");
 await as("anon");
+assert.equal(await count("upcoming_performances"), 1);
+await assert.rejects(db.query("insert into upcoming_performances (title,starts_at) values ('x',now())"));
 assert.equal(await count("performances"), 1);
 assert.equal(await count("media_items"), 1);
 await assert.rejects(db.query(add));
