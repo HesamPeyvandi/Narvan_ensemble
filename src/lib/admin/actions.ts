@@ -22,7 +22,7 @@ function read(fields: Field[], form: FormData) {
     if (f.type === "checkbox") return [f.name, v === "on"];
     if (f.type === "datetime") return [f.name, `${form.get(f.name + "_date")}T${form.get(f.name + "_time") || "20:00"}:00+03:30`];
     if (f.type === "number") return [f.name, v === "" ? null : Number(v)];
-    if (f.type === "image" || f.type === "category") return [f.name, v || null];
+    if (f.type === "image" || f.type === "category" || f.name === "link") return [f.name, v || null];
     return [f.name, v];
   }));
 }
@@ -40,7 +40,7 @@ export async function save(slug: string, id: string, form: FormData) {
   const key = e.key ?? "id";
   const q = id === "new" ? db.from(e.table).insert(values) : db.from(e.table).update(values).eq(key, slug === "settings" ? true : id);
   const { data, error } = await q.select();
-  if (error || !data?.length) redirect(`/admin/${slug}/${id}?error=1`);
+  if (error || !data?.length) redirect(`/admin/${slug}/${id}?msg=${encodeURIComponent(error ? `خطا: ${error.message}` : "دسترسی مدیر ندارید")}`);
   // فایل‌های جایگزین‌شده از Storage پاک می‌شوند
   const kept = Array.from(form.entries()).filter(([k]) => k !== "_old").map(([, v]) => v);
   const old = String(form.get("_old") ?? "").split("|").filter((p) => p && !kept.includes(p));

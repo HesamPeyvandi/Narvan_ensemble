@@ -52,7 +52,7 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
     <>
       <div className="head"><h1>{id === "new" ? "افزودن" : "ویرایش"}: {entity === "home" ? sectionNames[id] : e.label}</h1><Link className="ghost" href={`/admin/${entity}`}>بازگشت</Link></div>
       {q.ok && <p className="alert" role="status">ذخیره شد ✓</p>}
-      {q.error && <p className="alert" role="alert">انجام نشد. مقادیر تکراری یا وابستگی‌ها را بررسی کنید.</p>}
+      {q.error && !q.msg && <p className="alert" role="alert">انجام نشد. مقادیر تکراری یا وابستگی‌ها را بررسی کنید.</p>}
       {q.msg && <p className="alert" role="alert">{q.msg}</p>}
       {e.photo && id !== "new" && (
         <form className="card drop" action={uploadPhoto.bind(null, entity, id)}>
