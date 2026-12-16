@@ -160,3 +160,6 @@ main{overflow-x:clip}
 .members a:hover .arch{box-shadow:0 .9rem 1.9rem -.4rem #1b2a1f3d}
 .divider,.orn.line{background:var(--turquoise)}
 .lead,.multiline,.about p{white-space:pre-line}
+.footer{padding-block:var(--space-2);text-align:center;font-size:.8rem;line-height:1.9}
+.footer p{margin:0;max-width:none;opacity:.85}
+.footer a{text-underline-offset:.3em}

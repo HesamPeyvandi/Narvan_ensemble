@@ -1,19 +1,21 @@
 import { getSettings } from "@/lib/data";
-import { instagram } from "@/lib/sample";
-import { site } from "@/lib/site";
+
+const year = () => new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric", timeZone: "Asia/Tehran" }).format(new Date());
+
+// شماره‌ی ایرانی (با ارقام فارسی یا لاتین) را به قالب بین‌المللی برای tel: تبدیل می‌کند
+function telHref(raw: string) {
+  const d = raw.replace(/[۰-۹]/g, (c) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(c))).replace(/\D/g, "");
+  if (d.length < 10) return null;
+  return `tel:+${d.startsWith("98") ? d : d.replace(/^0+/, "98")}`;
+}
 
 export async function Footer() {
-  const s = await getSettings();
-  const links = [
-    s.email && [`mailto:${s.email}`, s.email], s.phone && [`tel:${s.phone}`, s.phone],
-    [/^https:\/\//.test(s.instagram) ? s.instagram : instagram, "اینستاگرام"], /^https:\/\//.test(s.telegram) && [s.telegram, "تلگرام"],
-  ].filter(Boolean) as string[][];
+  const href = telHref(String((await getSettings()).devPhone ?? ""));
   return (
     <footer className="footer">
       <div className="wrap">
-        <h2>{s.title || site.name}</h2>
-        <p>{site.slogan}</p>
-        <ul className="contacts">{links.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+        <p>کپی‌رایت © {year()} گروه موسیقی نارون؛ تمامی حقوق محفوظ است.</p>
+        <p>طراحی و توسعه توسط {href ? <a href={href}>حسام پیوندی</a> : "حسام پیوندی"}</p>
       </div>
     </footer>
   );

@@ -26,7 +26,7 @@ export const entities: Record<string, Entity> = {
   settings: { table: "site_settings", label: "تنظیمات", title: "id", order: "id", fixed: true, fields: [],
     json: { column: "data", fields: [{ name: "title", label: "عنوان سایت" }, { name: "description", label: "توضیح سایت", type: "textarea" },
       { name: "logo", label: "لوگو", type: "image" }, { name: "favicon", label: "آیکون مرورگر (PNG)", type: "image" },
-      { name: "email", label: "ایمیل" }, { name: "phone", label: "تلفن" }, { name: "instagram", label: "نشانی اینستاگرام" }, { name: "telegram", label: "نشانی تلگرام" },
+      { name: "email", label: "ایمیل" }, { name: "phone", label: "تلفن" }, { name: "instagram", label: "نشانی اینستاگرام" }, { name: "telegram", label: "نشانی تلگرام" }, { name: "devPhone", label: "شماره‌ی توسعه‌دهنده (لینک نام او در فوتر)" },
       weight("headingWeight", "وزن تیتر (۳۰۰ تا ۹۵۰)"), weight("bodyWeight", "وزن متن"), weight("displayWeight", "وزن نام گروه")] } },
 };
 
