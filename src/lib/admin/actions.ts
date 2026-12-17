@@ -1,4 +1,5 @@
 "use server";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { aparatHash } from "@/lib/aparat";
 import { sampleMembers } from "@/lib/sample";
@@ -45,6 +46,7 @@ export async function save(slug: string, id: string, form: FormData) {
   const kept = Array.from(form.entries()).filter(([k]) => k !== "_old").map(([, v]) => v);
   const old = String(form.get("_old") ?? "").split("|").filter((p) => p && !kept.includes(p));
   if (old.length) await db.storage.from("media").remove(old);
+  bust();
   redirect(`/admin/${slug}/${data[0][key]}?ok=1`);
 }
 
@@ -57,6 +59,7 @@ export async function remove(slug: string, id: string) {
   if (error || !data?.length) redirect(`/admin/${slug}/${id}?error=1`);
   const paths = [data[0].photo_path, data[0].poster_path, ...(media ?? []).map((m) => m.storage_path)].filter(Boolean);
   if (paths.length) await db.storage.from("media").remove(paths);
+  bust();
   redirect(`/admin/${slug}?ok=1`);
 }
 
@@ -69,6 +72,7 @@ export async function saveMedia(performance: string, id: string | null, form: Fo
   const { error } = id
     ? await db.from("media_items").update(values).eq("id", id)
     : await db.from("media_items").insert({ ...values, sort_order: 0, performance_id: performance, kind: "video_link", external_url: hash ? `https://www.aparat.com/v/${hash}` : link });
+  if (!error) bust();
   redirect(`/admin/performances/${performance}?${error ? "error" : "ok"}=1`);
 }
 
@@ -76,6 +80,7 @@ export async function removeMedia(performance: string, id: string) {
   const db = await requireAdmin();
   const { data } = await db.from("media_items").delete().eq("id", id).select();
   if (data?.[0]?.storage_path) await db.storage.from("media").remove([data[0].storage_path]);
+  if (data?.length) bust();
   redirect(`/admin/performances/${performance}?${data?.length ? "ok" : "error"}=1`);
 }
 
@@ -88,6 +93,7 @@ export async function importMembers() {
     full_name: m.full_name, instrument: m.instrument, sort_order: have.size + i + 1, is_published: true, is_featured: true,
   }));
   if (missing.length) await db.from("members").insert(missing);
+  bust();
   redirect("/admin/members?ok=1");
 }
 
@@ -109,6 +115,7 @@ export async function uploadPhoto(slug: string, id: string, form: FormData) {
   if (error || !data?.length) fail(`ذخیره ناموفق: ${error?.message ?? "دسترسی مدیر ندارید"}`);
   const old = before?.[e.photo!];
   if (old) await db.storage.from("media").remove([old]);
+  bust();
   redirect(`${back}?ok=1`);
 }
 
@@ -117,5 +124,16 @@ export async function reorder(slug: string, ids: string[]) {
   const e = entities[slug];
   if (!e?.sortable) return false;
   const res = await Promise.all(ids.map((id, i) => db.from(e.table).update({ sort_order: i + 1 }).eq(e.key ?? "id", id).select()));
-  return res.every((r) => !r.error && r.data?.length);
+  const ok = res.every((r) => !r.error && r.data?.length);
+  if (ok) bust();
+  return ok;
+}
+
+function bust() {
+  updateTag("db");
+  revalidatePath("/", "layout");
+}
+export async function refreshSite() {
+  await requireAdmin();
+  bust();
 }

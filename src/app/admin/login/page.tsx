@@ -2,6 +2,7 @@ import { Submit } from "@/components/admin/Controls";
 import { login } from "@/lib/admin/actions";
 import "@/styles/admin.css";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "ورود مدیر", robots: { index: false } };
 
 export default async function Login({ searchParams }: { searchParams: Promise<{ error?: string }> }) {

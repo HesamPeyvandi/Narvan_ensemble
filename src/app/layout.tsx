@@ -11,14 +11,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const name = s.title || site.name;
   return {
     metadataBase: new URL(siteUrl),
+    alternates: { canonical: "./" },
     title: { default: `${name} | گروه موسیقی سنتی ایرانی`, template: `%s | ${name}` },
     description: s.description || site.slogan,
     icons: { icon: s.favicon ? imageUrl(s.favicon) : "/images/logo.png" },
     openGraph: { locale: "fa_IR", type: "website", siteName: name, images: ["/images/hero.webp"] },
   };
 }
-
-export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const settings = await getSettings();

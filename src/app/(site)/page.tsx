@@ -1,24 +1,42 @@
 import { Divider } from "@/components/Divider";
 import { Upcoming } from "@/components/Upcoming";
 import { VideoFrame } from "@/components/VideoFrame";
-import { instagram, sampleText } from "@/lib/sample";
+import { JsonLd } from "@/components/JsonLd";
+import { instagram, jobTitle, samplePerformances, sampleText } from "@/lib/sample";
 import { Typewriter } from "@/components/Typewriter";
 import Link from "next/link";
 import { Fragment } from "react";
-import { preload } from "react-dom";
-import { MemberList, PerformanceList } from "@/components/Cards";
-import { getMembers, getPerformances, getSections, getUpcoming, getVideos, imageUrl } from "@/lib/data";
-import { site } from "@/lib/site";
+import Image from "next/image";
+import { MemberList } from "@/components/Cards";
+import { getMembers, getSections, getSettings, getUpcoming, getVideos, imageUrl } from "@/lib/data";
+import { site, siteUrl } from "@/lib/site";
 
 const titles: Record<string, string> = { intro: "درباره‌ی نارون", members: "اعضای گروه", upcoming: "اجراهای پیشِ رو", performances: "اجراهای منتخب", sponsorship: "حمایت و همکاری", contact: "تماس با ما" };
 
 export default async function Home() {
-  const [sections, members, shows, videos, upcoming] = await Promise.all([getSections(), getMembers(), getPerformances(), getVideos(), getUpcoming()]);
-  return sections.map(({ key, content: c }, i) => {
+  const [sections, members, videos, upcoming, settings] = await Promise.all([getSections(), getMembers(), getVideos(), getUpcoming(), getSettings()]);
+  const ig = /^https:\/\//.test(settings.instagram ?? "") ? settings.instagram : instagram;
+  const intro = sections.find((s) => s.key === "intro")?.content.text || sampleText.intro;
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MusicGroup", "@id": `${siteUrl}/#group`, name: "گروه موسیقی نارون", alternateName: ["نارون", "Narvan Ensemble"],
+        description: settings.description || intro, url: siteUrl, image: `${siteUrl}/images/hero.webp`, genre: "موسیقی سنتی ایرانی", inLanguage: "fa", sameAs: [ig],
+        member: members.map((m) => ({ "@type": "Person", name: m.full_name, jobTitle: jobTitle(m.instrument), url: `${siteUrl}/members/${m.id}` })),
+      },
+      { "@type": "WebSite", "@id": `${siteUrl}/#site`, url: siteUrl, name: "گروه موسیقی نارون", inLanguage: "fa", publisher: { "@id": `${siteUrl}/#group` } },
+      ...upcoming.map((e) => ({
+        "@type": "MusicEvent", name: e.title, startDate: e.starts_at, description: e.description || undefined, url: e.link || siteUrl,
+        eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: { "@type": "Place", name: e.venue || e.city || "نارون", address: e.city || undefined }, performer: { "@id": `${siteUrl}/#group` },
+      })),
+    ],
+  };
+  return [<JsonLd key="ld" data={graph} />, ...sections.map(({ key, content: c }, i) => {
     if (key === "hero") {
       const slogan = c.slogan || site.slogan;
       const heroSrc = c.image ? imageUrl(c.image) : "/images/hero.webp";
-      preload(heroSrc, { as: "image", fetchPriority: "high" });
       return (
         <section key={key} className="wrap hero">
           <div>
@@ -27,7 +45,7 @@ export default async function Home() {
             {c.supporting && <p>{c.supporting}</p>}
           </div>
           <div className="arch">
-            <img src={heroSrc} fetchPriority="high" style={{ objectPosition: c.position }} alt="اعضای گروه نارون" />
+            <Image src={heroSrc} alt="اعضای گروه نارون" fill priority sizes="(max-width: 52rem) 100vw, 480px" quality={90} style={{ objectPosition: c.position }} />
             {/^https:\/\//.test(c.video ?? "") && <video src={c.video} autoPlay muted loop playsInline aria-hidden="true" />}
           </div>
         </section>
@@ -44,10 +62,13 @@ export default async function Home() {
         ) : key === "upcoming" ? (
           <Upcoming events={upcoming} />
         ) : key === "performances" ? (
-          <><PerformanceList items={shows.filter((s) => s.is_featured)} />
           <div className="videos">
-            {(videos.length ? videos : [null]).map((v) => <VideoFrame key={v?.id ?? "sample"} url={v?.external_url ?? null} title={v?.performances?.title ? (v.caption ? `${v.performances.title} — ${v.caption}` : v.performances.title) : v?.caption || "گزیده‌ی اجرا"} />)}
-          </div><Link href="/performances">آرشیو اجراها</Link></>
+            {(videos.length ? videos : [null]).map((v) => (
+              <VideoFrame key={v?.id ?? "sample"} url={v?.external_url ?? null}
+                title={v?.performances?.title ?? v?.caption ?? samplePerformances[0].title}
+                date={v?.performances?.performed_on ?? (v ? undefined : samplePerformances[0].performed_on)} />
+            ))}
+          </div>
         ) : (
           <div className={key === "intro" ? "" : "ornate"}>
             <p className="lead">{c.text || sampleText[key]}</p>
@@ -57,5 +78,5 @@ export default async function Home() {
       </section>
       </Fragment>
     );
-  });
+  })];
 }

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 export function Gallery({ photos }: { photos: { id: string; src: string; caption: string }[] }) {
@@ -12,12 +13,12 @@ export function Gallery({ photos }: { photos: { id: string; src: string; caption
       <div className="gallery">
         {photos.map((p, n) => (
           <button key={p.id} onClick={() => { setI(n); dialog.current?.showModal(); }} aria-label={p.caption || "بزرگ‌نمایی عکس"}>
-            <img src={p.src} alt={p.caption} loading="lazy" />
+            <Image src={p.src} alt={p.caption} width={600} height={450} sizes="(max-width: 40rem) 50vw, 340px" quality={80} style={{ width: "100%", height: "auto" }} />
           </button>
         ))}
       </div>
       <dialog ref={dialog} onPointerDown={(e) => (start.current = e.clientX)} onPointerUp={(e) => { const dx = e.clientX - start.current; if (Math.abs(dx) > 60) go(i + (dx > 0 ? 1 : -1)); }} onKeyDown={(e) => { if (e.key === "ArrowLeft") go(i + 1); if (e.key === "ArrowRight") go(i - 1); }}>
-        <img src={photos[i]?.src} alt={photos[i]?.caption} />
+        <Image src={photos[i].src} alt={photos[i].caption} width={1600} height={1200} sizes="92vw" quality={90} style={{ width: "auto", height: "auto", maxWidth: "100%" }} />
         <p>{photos[i]?.caption}</p>
         <button onClick={() => go(i - 1)}>قبلی</button>
         <button onClick={() => go(i + 1)}>بعدی</button>

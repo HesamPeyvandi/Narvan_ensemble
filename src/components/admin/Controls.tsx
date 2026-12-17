@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
+import { refreshSite } from "@/lib/admin/actions";
 import { createClient } from "@/lib/supabase/client";
 
 export function Submit({ children }: { children: React.ReactNode }) {
@@ -61,6 +62,7 @@ export function GalleryUpload({ performance }: { performance: string }) {
             if (!error) done++;
           } catch {}
         }
+        await refreshSite();
         setStatus(`${done} از ${files.length} عکس اضافه شد`);
         e.target.value = "";
         router.refresh();

@@ -20,3 +20,4 @@ export const sampleText: Record<string, string> = {
 };
 export const sampleSections: Section[] = ["hero", "intro", "members", "upcoming", "performances", "sponsorship", "contact"].map((key) => ({ key, content: {} }));
 export const instagram = "https://instagram.com/narvan.ensemble";
+export const jobTitle = (instrument: string) => (instrument === "خواننده" ? "خواننده" : `نوازنده‌ی ${instrument}`);

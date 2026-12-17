@@ -1,6 +1,7 @@
+import { faDate } from "@/lib/format";
 import { aparatHash } from "@/lib/aparat";
 
-export function VideoFrame({ url, title }: { url: string | null; title: string }) {
+export function VideoFrame({ url, title, date }: { url: string | null; title: string; date?: string }) {
   const hash = url ? aparatHash(url) : null;
   if (url && !hash) return <p><a href={url} target="_blank" rel="noreferrer">تماشای ویدیو: {title}</a></p>;
   return (
@@ -10,7 +11,7 @@ export function VideoFrame({ url, title }: { url: string | null; title: string }
         {hash ? <iframe src={`https://www.aparat.com/video/video/embed/videohash/${hash}/vt/frame`} title={title} allow="fullscreen" allowFullScreen loading="lazy" />
           : <p>[ویدیوی اجرا از آپارات اینجا قرار می‌گیرد]</p>}
       </div>
-      <figcaption>{title}</figcaption>
+      <figcaption><strong>{title}</strong>{date && <time dateTime={date}>{faDate(new Date(date))}</time>}</figcaption>
     </figure>
   );
 }

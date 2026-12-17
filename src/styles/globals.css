@@ -64,7 +64,7 @@ dialog button{font:inherit;padding:.5rem 1rem;background:none;color:inherit;bord
 dialog::backdrop{background:#000c}
 @media (max-width:40rem){.shows a{grid-template-columns:1fr}.shows img{grid-column:1;grid-row:auto}}
 .contacts{display:flex;flex-wrap:wrap;gap:var(--space-2);padding:0;list-style:none}
-.divider{aspect-ratio:1600/162;max-width:52rem;background:var(--ink);mask:url(/images/section-divider.png) center/contain no-repeat}
+.divider{aspect-ratio:1600/162;max-width:52rem;background:var(--ink);mask:url(/images/section-divider.webp) center/contain no-repeat}
 
 .divider-box{padding-block:var(--space-2)}
 .divider{margin-inline:auto;width:100%;touch-action:pan-y}
@@ -86,7 +86,7 @@ dialog img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}
   @keyframes in{from{opacity:0;transform:translateY(1rem)}}
 }
 .block h2{text-align:center}
-.block h2::before{content:"";display:block;width:7rem;height:3.4rem;margin:0 auto var(--space-1);background:var(--brick);mask:url(/images/ornaments/crown.png) center/contain no-repeat}
+.block h2::before{content:"";display:block;width:7rem;height:3.4rem;margin:0 auto var(--space-1);background:var(--brick);mask:url(/images/ornaments/crown.webp) center/contain no-repeat}
 .block-intro,.block-sponsorship,.block-contact{text-align:center}
 .block .lead{margin-inline:auto}
 .divider{background:var(--ink)}
@@ -95,9 +95,9 @@ dialog img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}
 .vframe .screen{aspect-ratio:16/9;border:2px solid var(--brick);outline:1px solid var(--brick);outline-offset:5px;border-radius:.4rem;overflow:hidden;display:grid;place-items:center;background:#0d150f}
 .vframe iframe{width:100%;height:100%;border:0}
 .vframe figcaption{margin-top:var(--space-2)}
-.corner{position:absolute;width:3.8rem;height:3.6rem;background:var(--brick);mask:url(/images/ornaments/corner.png) center/contain no-repeat;z-index:1;pointer-events:none}
+.corner{position:absolute;width:3.8rem;height:3.6rem;background:var(--brick);mask:url(/images/ornaments/corner.webp) center/contain no-repeat;z-index:1;pointer-events:none}
 .tl{top:.2rem;left:.2rem}.tr{top:.2rem;right:.2rem;scale:-1 1}.bl{bottom:.2rem;left:.2rem;scale:1 -1}.br{bottom:.2rem;right:.2rem;scale:-1}
-.ornate::after{content:"";display:block;width:6rem;height:3rem;margin:var(--space-3) auto 0;background:var(--brick);mask:url(/images/ornaments/lotus.png) center/contain no-repeat}
+.ornate::after{content:"";display:block;width:6rem;height:3rem;margin:var(--space-3) auto 0;background:var(--brick);mask:url(/images/ornaments/lotus.webp) center/contain no-repeat}
 .insta{display:inline-block;margin-top:var(--space-2);padding:.5rem 1.5rem;border:1px solid var(--brick);border-radius:2rem;text-decoration:none}
 .insta:hover{background:var(--brick);color:#fff}
 .shows li{text-align:start}
@@ -128,9 +128,9 @@ main{overflow-x:clip}
 .about h1{font-size:clamp(2rem,6vw,3.6rem)}
 .instrument{font-size:1.3rem;color:var(--turquoise)}
 .orn{display:block;margin:var(--space-2) auto;background:var(--brick);mask:center/contain no-repeat}
-.orn.crown{width:8rem;height:3.8rem;mask-image:url(/images/ornaments/crown.png)}
-.orn.lotus{width:6rem;height:3rem;mask-image:url(/images/ornaments/lotus.png)}
-.orn.line{width:min(100%,26rem);height:2.6rem;background:var(--ink);mask-image:url(/images/section-divider.png)}
+.orn.crown{width:8rem;height:3.8rem;mask-image:url(/images/ornaments/crown.webp)}
+.orn.lotus{width:6rem;height:3rem;mask-image:url(/images/ornaments/lotus.webp)}
+.orn.line{width:min(100%,26rem);height:2.6rem;background:var(--ink);mask-image:url(/images/section-divider.webp)}
 @media (max-width:52rem){.profile{grid-template-columns:1fr}.portrait{width:min(100%,22rem);margin-inline:auto}}
 @media (max-width:40rem){
   .vframe{padding:2.6rem .9rem 2.4rem}
@@ -172,3 +172,4 @@ main{overflow-x:clip}
 .tile span{font-family:var(--font-body);font-weight:var(--weight-body);font-size:clamp(.75rem,2.6vw,1rem)}
 .more{list-style:none;padding:0;margin:var(--space-3) auto 0;max-width:46rem;display:grid;gap:var(--space-1)}
 .more li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 1rem;border-top:1px solid #1b2a1f33}
+.vframe figcaption{display:grid;gap:.1rem}.vframe figcaption time{font-size:.85rem;opacity:.8}
