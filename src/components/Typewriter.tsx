@@ -30,7 +30,8 @@ export function Typewriter({ text }: { text: string }) {
   }, [total]);
   let used = 0;
   return (
-    <p className="slogan" aria-label={text}>
+    <p className="slogan">
+      <small className="sr">{text}</small>
       <noscript><style>{".slogan>span>span{visibility:visible!important}"}</style></noscript>
       {lines.map((line) => {
         const start = used;
