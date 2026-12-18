@@ -1,7 +1,7 @@
 name: keep-supabase-awake
 on:
   schedule:
-    - cron: "23 */6 * * *"   # هر ۶ ساعت
+    - cron: "23 */6 * * *" # هر ۶ ساعت
   workflow_dispatch:
 jobs:
   ping:
@@ -10,4 +10,8 @@ jobs:
       - name: Ping the site (which reads the database)
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: curl -fsS --retry 3 --retry-delay 20 -H "Authorization: Bearer $CRON_SECRET" "${{ vars.SITE_URL || 'https://narvan-ensemble.vercel.app' }}/api/keepalive"
+          SITE_URL: ${{ vars.SITE_URL || 'https://narvan-ensemble.vercel.app' }}
+        run: |
+          curl -fsS --retry 3 --retry-delay 20 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$SITE_URL/api/keepalive"
