@@ -9,7 +9,7 @@ export function Header({ logo }: { logo: string }) {
   return (
     <header className="wrap header">
       <Link href="/" className="brand">
-        <Image src={logo} alt="" width={48} height={105} quality={90} priority />
+        <Image src={logo} alt="" width={48} height={105} quality={90} />
         گروه موسیقی نارون
       </Link>
       <nav className="nav" aria-label="منوی اصلی">
