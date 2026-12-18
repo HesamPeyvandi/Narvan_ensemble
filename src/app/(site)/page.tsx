@@ -45,7 +45,7 @@ export default async function Home() {
             {c.supporting && <p>{c.supporting}</p>}
           </div>
           <div className="arch">
-            <Image src={heroSrc} alt="اعضای گروه نارون" fill preload loading="eager" fetchPriority="high" sizes="(max-width: 52rem) 100vw, 480px" quality={80} style={{ objectPosition: c.position }} />
+            <Image src={heroSrc} alt="اعضای گروه نارون" fill priority sizes="(max-width: 52rem) 100vw, 480px" quality={90} style={{ objectPosition: c.position }} />
             {/^https:\/\//.test(c.video ?? "") && <video src={c.video} autoPlay muted loop playsInline aria-hidden="true" />}
           </div>
         </section>
@@ -65,7 +65,6 @@ export default async function Home() {
           <div className="videos">
             {(videos.length ? videos : [null]).map((v) => (
               <VideoFrame key={v?.id ?? "sample"} url={v?.external_url ?? null}
-                poster={v?.performances?.poster_path ? imageUrl(v.performances.poster_path) : undefined}
                 title={v?.performances?.title ?? v?.caption ?? samplePerformances[0].title}
                 date={v?.performances?.performed_on ?? (v ? undefined : samplePerformances[0].performed_on)} />
             ))}

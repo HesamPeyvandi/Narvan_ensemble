@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {criticalFonts(typography).map((href) => <link key={href} rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={href} />)}
       </head>
       <body>
-        <style dangerouslySetInnerHTML={{ __html: fontFaceCss(typography) + readFileSync(join(process.cwd(), "src/styles/globals.css"), "utf8") }} />
+        <style dangerouslySetInnerHTML={{ __html: fontFaceCss + readFileSync(join(process.cwd(), "src/styles/globals.css"), "utf8") }} />
         {children}
       </body>
     </html>

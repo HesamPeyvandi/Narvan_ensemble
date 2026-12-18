@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
       <JsonLd data={ld} />
       <div className="portrait">
         {["tl", "tr"].map((c) => <i key={c} className={`corner ${c}`} aria-hidden="true" />)}
-        <div className="arch">{m.photo_path ? <Image src={imageUrl(m.photo_path)} alt={m.full_name} fill preload loading="eager" fetchPriority="high" sizes="(max-width: 52rem) 22rem, 24rem" quality={90} /> : <Image className="mark" src="/images/logo.webp" alt="" fill sizes="24rem" />}</div>
+        <div className="arch">{m.photo_path ? <Image src={imageUrl(m.photo_path)} alt={m.full_name} fill priority sizes="(max-width: 52rem) 22rem, 24rem" quality={90} /> : <Image className="mark" src="/images/logo.webp" alt="" fill sizes="24rem" />}</div>
       </div>
       <div className="about">
         <i className="orn crown" aria-hidden="true" />

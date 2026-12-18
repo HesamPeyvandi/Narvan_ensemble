@@ -21,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <h1>{p.title}</h1>
       <p>{[faDate(new Date(p.performed_on)), p.venue, p.city].filter(Boolean).join("، ")}</p>
       {media.filter((m) => m.kind === "video_link").map((m) => (
-        <VideoFrame key={m.id} url={m.external_url} title={m.caption || p.title} poster={p.poster_path ? imageUrl(p.poster_path) : undefined} />
+        <VideoFrame key={m.id} url={m.external_url} title={m.caption || p.title} />
       ))}
       <p className="lead">{p.description}</p>
       {p.extra && <p className="multiline">{p.extra}</p>}
