@@ -17,6 +17,7 @@ await db.exec(`
 await db.exec(readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8"));
 
 await db.exec(readFileSync(new URL("../migrations/0002_upcoming.sql", import.meta.url), "utf8"));
+await db.exec(readFileSync(new URL("../migrations/0003_login_throttle.sql", import.meta.url), "utf8"));
 const admin = "00000000-0000-0000-0000-000000000001", other = "00000000-0000-0000-0000-000000000002";
 await db.exec(`
   insert into auth.users values ('${admin}'), ('${other}'); insert into public.admins values ('${admin}');
@@ -29,6 +30,11 @@ const add = `insert into members (full_name) values ('x')`;
 
 await db.exec("insert into upcoming_performances (title,starts_at,is_published) values ('a',now(),true),('b',now(),false)");
 await as("anon");
+assert.equal((await db.query("select public.login_blocked('1.2.3.4') as b")).rows[0].b, false);
+for (let i = 0; i < 5; i++) await db.query("select public.login_failed('1.2.3.4')");
+assert.equal((await db.query("select public.login_blocked('1.2.3.4') as b")).rows[0].b, true);
+assert.equal((await db.query("select public.login_blocked('5.6.7.8') as b")).rows[0].b, false);
+await assert.rejects(db.query("select * from login_attempts"));
 assert.equal(await count("upcoming_performances"), 1);
 await assert.rejects(db.query("insert into upcoming_performances (title,starts_at) values ('x',now())"));
 assert.equal(await count("performances"), 1);

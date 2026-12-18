@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath, updateTag } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { aparatHash } from "@/lib/aparat";
 import { sampleMembers } from "@/lib/sample";
@@ -9,7 +10,12 @@ import { entities, type Field } from "./config";
 
 export async function login(form: FormData) {
   const db = await createClient();
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim().slice(0, 64) || "unknown";
+  // اگر جدول محدودیت هنوز ساخته نشده باشد، ورود مسدود نمی‌شود
+  const { data: blocked } = await db.rpc("login_blocked", { p_ip: ip });
+  if (blocked === true) redirect("/admin/login?error=locked");
   const { error } = await db.auth.signInWithPassword({ email: String(form.get("email")), password: String(form.get("password")) });
+  if (error) await db.rpc("login_failed", { p_ip: ip });
   redirect(error ? "/admin/login?error=1" : "/admin");
 }
 export async function logout() {
