@@ -1,8 +1,11 @@
+import { preconnect } from "react-dom";
 import { faDate } from "@/lib/format";
 import { aparatHash } from "@/lib/aparat";
 
 export function VideoFrame({ url, title, date }: { url: string | null; title: string; date?: string }) {
   const hash = url ? aparatHash(url) : null;
+  // اتصال زودهنگام به آپارات فقط وقتی ویدیو در صفحه هست (ظاهر و رفتار قاب تغییر نمی‌کند)
+  if (hash) preconnect("https://www.aparat.com");
   if (url && !hash) return <p><a href={url} target="_blank" rel="noreferrer">تماشای ویدیو: {title}</a></p>;
   return (
     <figure className="vframe">
