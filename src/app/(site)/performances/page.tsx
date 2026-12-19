@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
           ])}
         </nav>
       )}
-      <PerformanceList items={list} featuredFirst={!filtered} headingLevel={2} />
+      <PerformanceList items={list} headingLevel={2} />
     </section>
   );
 }
