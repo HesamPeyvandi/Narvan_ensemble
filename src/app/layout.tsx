@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { criticalFonts, defaultTypography, fontFaceCss, typographyVars } from "@/lib/fonts";
-import { getSettings, imageUrl } from "@/lib/data";
+import { getSettings } from "@/lib/data";
 import { site, siteUrl } from "@/lib/site";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,7 +14,16 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: "./" },
     title: { default: `${name} | گروه موسیقی سنتی ایرانی`, template: `%s | ${name}` },
     description: s.description || site.slogan,
-    icons: { icon: s.favicon ? imageUrl(s.favicon) : "/images/logo.png" },
+    // آیکون‌های مربعی (۴۸/۹۶/۱۹۲ پیکسل، مضرب ۴۸ برای گوگل). لوگوی اصلی ۲۷۵×۶۰۰ است و در تب به مربع فشرده می‌شد.
+    icons: {
+      icon: [
+        { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48" },
+        { url: "/images/icons/icon-48.png?v=2", sizes: "48x48", type: "image/png" },
+        { url: "/images/icons/icon-96.png?v=2", sizes: "96x96", type: "image/png" },
+        { url: "/images/icons/icon-192.png?v=2", sizes: "192x192", type: "image/png" },
+      ],
+      apple: { url: "/images/icons/apple-touch-icon.png?v=2", sizes: "180x180" },
+    },
     openGraph: { locale: "fa_IR", type: "website", siteName: name, images: ["/images/hero.webp"] },
   };
 }
