@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PerformanceList } from "@/components/Cards";
 import { getPerformances } from "@/lib/data";
 
-export const metadata = { title: "اجراها" };
+export const metadata = { title: "اجراها", description: "آرشیو اجراهای گروه موسیقی سنتی نارون؛ ویدیوها و عکس‌های کنسرت‌ها و برنامه‌های زنده." };
 const year = (d: string) => new Intl.DateTimeFormat("fa-IR", { year: "numeric" }).format(new Date(d));
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ year?: string; cat?: string }> }) {

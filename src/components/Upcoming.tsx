@@ -14,7 +14,7 @@ export function Upcoming({ events }: { events: Event[] }) {
         <p>{[when(next), next.venue, next.city].filter(Boolean).join("، ")}</p>
         <Countdown target={next.starts_at} />
         {next.description && <p className="multiline">{next.description}</p>}
-        {next.link && <a className="insta" href={next.link} target="_blank" rel="noreferrer">اطلاعات بیشتر</a>}
+        {next.link && <a className="insta" href={next.link} target="_blank" rel="noreferrer">اطلاعات بیشتر<span className="sr"> درباره‌ی {next.title}</span></a>}
       </div>
       {rest.length > 0 && (
         <ul className="more">{rest.map((e) => <li key={e.id}><strong>{e.title}</strong><span>{when(e)}</span></li>)}</ul>

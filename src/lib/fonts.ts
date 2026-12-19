@@ -16,13 +16,19 @@ export const defaultTypography: Typography = {
   display: { font: "hasti", weight: 900 },
 };
 
-export const fontFaceCss = Object.values(fontRegistry)
-  .flatMap((f) =>
-    f.weights.map(
-      (w) => `@font-face{font-family:"${f.family}";src:url(${f.dir}/${w}.woff2?v=${f.v}) format("woff2");font-weight:${f.weights.length === 1 ? "100 950" : w};font-display:block}`,
-    ),
-  )
-  .join("");
+// فونت‌های بالای صفحه (همان‌هایی که preload می‌شوند) با block می‌مانند تا متن هیچ‌وقت با فونت پیش‌فرض دیده نشود.
+// وزن‌های غیرحیاتی (مثل ۳۰۰ و ۷۰۰) که preload نمی‌شوند با swap بارگذاری می‌شوند تا رندر را مسدود نکنند.
+export function fontFaceCss(t: Typography) {
+  const critical = new Set(criticalFonts(t).map((u) => u.split("?")[0]));
+  return Object.values(fontRegistry)
+    .flatMap((f) =>
+      f.weights.map((w) => {
+        const display = critical.has(`${f.dir}/${w}.woff2`) ? "block" : "swap";
+        return `@font-face{font-family:"${f.family}";src:url(${f.dir}/${w}.woff2?v=${f.v}) format("woff2");font-weight:${f.weights.length === 1 ? "100 950" : w};font-display:${display}}`;
+      }),
+    )
+    .join("");
+}
 
 export function typographyVars(t: Typography): Record<string, string> {
   return Object.fromEntries(
