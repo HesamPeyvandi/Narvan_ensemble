@@ -2,10 +2,9 @@
 import type { Member, Performance, Section } from "./data";
 
 export const sampleMembers: Member[] = [
-  ["حسام پیوندی", "سنتور"], ["نگین زحمتکش", "کمانچه"], ["زهرا قزوینی", "سه‌تار و نی"], ["عماد عامری", "تار"],
-  ["پریا دامغانیان", "تنبک"], ["سبحان قزوینی‌نژاد", "عود"], ["میثم سبحانی", "خواننده"],
-].map(([full_name, instrument], i) => ({ id: `s${i}`, full_name, instrument, role_title: "", bio: "", photo_path: null, is_featured: true }));
-
+  ["حسام پیوندی", "سنتور", "hesam-peyvandi"], ["نگین زحمتکش", "کمانچه", "negin-zahmatkesh"], ["زهرا قزوینی", "سه‌تار و نی", "zahra-ghazvini"], ["عماد عامری", "تار", "emad-ameri"],
+  ["پریا دامغانیان", "تنبک", "paria-damghanian"], ["سبحان قزوینی‌نژاد", "عود", "sobhan-ghazvininejad"], ["میثم سبحانی", "خواننده", "meysam-sobhani"],
+].map(([full_name, instrument, slug], i) => ({ id: `s${i}`, slug, full_name, instrument, role_title: "", bio: "", photo_path: null, is_featured: true }));
 const show = (slug: string, title: string, performed_on: string, description: string): Performance => ({
   id: slug, slug, title, performed_on, description, venue: "[محل اجرا]", city: "[شهر]", poster_path: null, is_featured: true, performance_categories: null,
 });

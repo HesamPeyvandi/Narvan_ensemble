@@ -1,3 +1,4 @@
+import { memberPath } from "@/lib/format";
 import { Divider } from "@/components/Divider";
 import { Upcoming } from "@/components/Upcoming";
 import { VideoFrame } from "@/components/VideoFrame";
@@ -23,7 +24,7 @@ export default async function Home() {
       {
         "@type": "MusicGroup", "@id": `${siteUrl}/#group`, name: "گروه موسیقی نارون", alternateName: ["نارون", "Narvan Ensemble"],
         description: settings.description || intro, url: siteUrl, image: `${siteUrl}/images/hero.webp`, genre: "موسیقی سنتی ایرانی", inLanguage: "fa", sameAs: [ig],
-        member: members.map((m) => ({ "@type": "Person", name: m.full_name, jobTitle: jobTitle(m.instrument), url: `${siteUrl}/members/${m.id}` })),
+        member: members.map((m) => ({ "@type": "Person", name: m.full_name, jobTitle: jobTitle(m.instrument), url: `${siteUrl}${memberPath(m)}` })),
       },
       { "@type": "WebSite", "@id": `${siteUrl}/#site`, url: siteUrl, name: "گروه موسیقی نارون", inLanguage: "fa", publisher: { "@id": `${siteUrl}/#group` } },
       ...upcoming.map((e) => ({

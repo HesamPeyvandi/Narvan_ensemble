@@ -8,7 +8,8 @@ const weight = (n: string, label: string): Field => ({ name: n, label, type: "nu
 
 export const entities: Record<string, Entity> = {
   members: { table: "members", photo: "photo_path", sortable: true, label: "اعضا", title: "full_name", order: "sort_order", fields: [
-    { name: "full_name", label: "نام و نام خانوادگی", required: true }, { name: "instrument", label: "ساز" }, { name: "role_title", label: "نقش" },
+    { name: "full_name", label: "نام و نام خانوادگی", required: true },
+      { name: "slug", label: "نشانی انگلیسی صفحه (اختیاری؛ مثلاً hesam-peyvandi)" }, { name: "instrument", label: "ساز" }, { name: "role_title", label: "نقش" },
     { name: "bio", label: "بیوگرافی", type: "textarea" }, { name: "extra", label: "توضیحات بیشتر", type: "textarea" },
     ...flags] },
   performances: { table: "performances", photo: "poster_path", label: "اجراها", title: "title", order: "performed_on", fields: [

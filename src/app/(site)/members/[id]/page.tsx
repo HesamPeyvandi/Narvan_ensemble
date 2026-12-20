@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { getMembers, imageUrl } from "@/lib/data";
+import { memberPath } from "@/lib/format";
 import { jobTitle } from "@/lib/sample";
 import { siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
 const find = async (p: Props["params"]) => {
-  const { id } = await p;
-  return (await getMembers()).find((m) => m.id === id);
+  const { id: key } = await p;
+  const all = await getMembers();
+  // آدرس تمیز (slug) در اولویت است؛ آدرس‌های قدیمی با شناسه هم هنوز کار می‌کنند
+  return all.find((m) => m.slug === key) ?? all.find((m) => m.id === key);
 };
 
 export async function generateMetadata({ params }: Props) {
@@ -20,9 +23,11 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const m = await find(params);
   if (!m) notFound();
+  const { id: key } = await params;
+  if (m.slug && key !== m.slug) permanentRedirect(memberPath(m)); // آدرس قدیمی (شناسه) → نشانی تمیز، با ریدایرکت دائمی برای حفظ سئو
   const ld = {
     "@context": "https://schema.org", "@type": "Person", name: m.full_name, jobTitle: jobTitle(m.instrument), description: m.bio || undefined,
-    image: m.photo_path ? imageUrl(m.photo_path) : undefined, url: `${siteUrl}/members/${m.id}`, inLanguage: "fa",
+    image: m.photo_path ? imageUrl(m.photo_path) : undefined, url: `${siteUrl}${memberPath(m)}`, inLanguage: "fa",
     memberOf: { "@type": "MusicGroup", name: "گروه موسیقی نارون", url: siteUrl },
   };
   return (

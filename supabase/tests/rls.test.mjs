@@ -18,6 +18,7 @@ await db.exec(readFileSync(new URL("../migrations/0001_init.sql", import.meta.ur
 
 await db.exec(readFileSync(new URL("../migrations/0002_upcoming.sql", import.meta.url), "utf8"));
 await db.exec(readFileSync(new URL("../migrations/0003_login_throttle.sql", import.meta.url), "utf8"));
+await db.exec(readFileSync(new URL("../migrations/0004_member_slug.sql", import.meta.url), "utf8"));
 const admin = "00000000-0000-0000-0000-000000000001", other = "00000000-0000-0000-0000-000000000002";
 await db.exec(`
   insert into auth.users values ('${admin}'), ('${other}'); insert into public.admins values ('${admin}');
@@ -54,3 +55,12 @@ await db.query("insert into storage.objects values ('media')");
 assert.equal(await count("performances"), 2);
 await assert.rejects(db.query("insert into media_items (kind,storage_path) values ('photo','orphan')"));
 console.log("✓ مایگریشن و RLS درست کار می‌کنند");
+
+// نشانی انگلیسی اعضا: یکتا، فقط a-z و 0-9 و خط تیره، و خالی (null) برای چند عضو مجاز است
+await as("authenticated", admin);
+await db.exec("insert into members (full_name, slug) values ('الف','ali-test'), ('ب',null), ('ج',null)");
+await assert.rejects(db.query("insert into members (full_name, slug) values ('د','ali-test')"), "slug تکراری باید رد شود");
+for (const bad of ["Ali", "ali_test", "-ali", "ali-", "علی", "a--b", ""]) await assert.rejects(db.query("insert into members (full_name, slug) values ('x', $1)", [bad]), `slug نامعتبر «${bad}» باید رد شود`);
+await as("anon");
+assert.equal((await db.query("select slug from members where slug = 'ali-test'")).rows.length, 0, "عضو منتشرنشده برای عموم دیده نمی‌شود");
+console.log("members slug: OK");

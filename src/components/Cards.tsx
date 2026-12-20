@@ -2,7 +2,7 @@ import { Reveal } from "./Reveal";
 import Image from "next/image";
 import Link from "next/link";
 import { imageUrl, type Member, type Performance } from "@/lib/data";
-import { faDate } from "@/lib/format";
+import { faDate, memberPath } from "@/lib/format";
 
 export function MemberList({ members, headingLevel = 3 }: { members: Member[]; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
@@ -11,7 +11,7 @@ export function MemberList({ members, headingLevel = 3 }: { members: Member[]; h
     <ul className="members">
       {members.map((m) => (
         <Reveal key={m.id} id={m.id}>
-          <Link href={`/members/${m.id}`}>
+          <Link href={memberPath(m)}>
             <div className="arch">{m.photo_path ? <Image src={imageUrl(m.photo_path)} alt="" fill sizes="(max-width: 40rem) 50vw, 256px" quality={80} /> : <Image className="mark" src="/images/logo.webp" alt="" fill sizes="256px" />}</div>
             <H>{m.full_name}</H>
             <p>{m.instrument}</p>

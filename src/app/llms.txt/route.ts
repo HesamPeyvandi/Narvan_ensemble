@@ -1,5 +1,5 @@
 import { getMembers, getSections, getSettings, getUpcoming } from "@/lib/data";
-import { faDate } from "@/lib/format";
+import { faDate, memberPath } from "@/lib/format";
 import { instagram, jobTitle, sampleText } from "@/lib/sample";
 import { siteUrl } from "@/lib/site";
 
@@ -18,7 +18,7 @@ export async function GET() {
     "نارون یک گروه موسیقی سنتی ایرانی است.",
     "",
     "## اعضای گروه",
-    ...members.map((m) => `- [${m.full_name}](${siteUrl}/members/${m.id}): ${jobTitle(m.instrument)}${m.bio ? ` — ${m.bio.replace(/\s+/g, " ")}` : ""}`),
+    ...members.map((m) => `- [${m.full_name}](${siteUrl}${memberPath(m)}): ${jobTitle(m.instrument)}${m.bio ? ` — ${m.bio.replace(/\s+/g, " ")}` : ""}`),
     "",
     ...(upcoming.length ? ["## اجراهای پیشِ رو", ...upcoming.map((e) => `- ${e.title}: ${faDate(new Date(e.starts_at))}${e.venue ? `، ${e.venue}` : ""}${e.city ? `، ${e.city}` : ""}`), ""] : []),
     "## پیوندها",

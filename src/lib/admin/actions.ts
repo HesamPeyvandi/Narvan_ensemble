@@ -43,12 +43,18 @@ export async function save(slug: string, id: string, form: FormData) {
     const { data: last } = await db.from("members").select("sort_order").order("sort_order", { ascending: false }).limit(1);
     values.sort_order = (last?.[0]?.sort_order ?? 0) + 1;
   }
+  if ("slug" in values) {
+    // نشانی انگلیسی: حروف کوچک، عدد و خط تیره؛ خالی یعنی استفاده از شناسه
+    const s = String(values.slug ?? "").trim().toLowerCase().replace(/\s+/g, "-");
+    if (s && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)) redirect(`/admin/${slug}/${id}?msg=${encodeURIComponent("نشانی انگلیسی فقط می‌تواند حروف کوچک انگلیسی، عدد و خط تیره باشد (مثلاً hesam-peyvandi)")}`);
+    values.slug = s || null;
+  }
   if (slug === "upcoming" && values.link && !/^https:\/\//.test(String(values.link))) redirect(`/admin/${slug}/${id}?msg=${encodeURIComponent("لینک باید با https شروع شود")}`);
   if (slug === "performances") values.slug ||= `p-${Date.now()}`;
   const key = e.key ?? "id";
   const q = id === "new" ? db.from(e.table).insert(values) : db.from(e.table).update(values).eq(key, slug === "settings" ? true : id);
   const { data, error } = await q.select();
-  if (error || !data?.length) redirect(`/admin/${slug}/${id}?msg=${encodeURIComponent(error ? `خطا: ${error.message}` : "دسترسی مدیر ندارید")}`);
+  if (error || !data?.length) redirect(`/admin/${slug}/${id}?msg=${encodeURIComponent(error ? (error.code === "23505" ? "این نشانی قبلاً برای مورد دیگری ثبت شده است؛ نشانی دیگری انتخاب کنید" : `خطا: ${error.message}`) : "دسترسی مدیر ندارید")}`);
   // فایل‌های جایگزین‌شده از Storage پاک می‌شوند
   const kept = Array.from(form.entries()).filter(([k]) => k !== "_old").map(([, v]) => v);
   const old = String(form.get("_old") ?? "").split("|").filter((p) => p && !kept.includes(p));
@@ -97,7 +103,7 @@ export async function importMembers() {
   if (error) redirect("/admin/members");
   const have = new Set(data.map((m) => m.full_name));
   const missing = sampleMembers.filter((m) => !have.has(m.full_name)).map((m, i) => ({
-    full_name: m.full_name, instrument: m.instrument, sort_order: have.size + i + 1, is_published: true, is_featured: true,
+    full_name: m.full_name, slug: m.slug ?? null, instrument: m.instrument, sort_order: have.size + i + 1, is_published: true, is_featured: true,
   }));
   if (missing.length) await db.from("members").insert(missing);
   bust();
