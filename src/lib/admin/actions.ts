@@ -43,6 +43,7 @@ export async function save(slug: string, id: string, form: FormData) {
     const { data: last } = await db.from("members").select("sort_order").order("sort_order", { ascending: false }).limit(1);
     values.sort_order = (last?.[0]?.sort_order ?? 0) + 1;
   }
+  if (slug === "upcoming" && values.link && !/^https:\/\//.test(String(values.link))) redirect(`/admin/${slug}/${id}?msg=${encodeURIComponent("لینک باید با https شروع شود")}`);
   if (slug === "performances") values.slug ||= `p-${Date.now()}`;
   const key = e.key ?? "id";
   const q = id === "new" ? db.from(e.table).insert(values) : db.from(e.table).update(values).eq(key, slug === "settings" ? true : id);

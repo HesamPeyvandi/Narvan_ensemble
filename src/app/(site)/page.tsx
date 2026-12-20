@@ -27,7 +27,7 @@ export default async function Home() {
       },
       { "@type": "WebSite", "@id": `${siteUrl}/#site`, url: siteUrl, name: "گروه موسیقی نارون", inLanguage: "fa", publisher: { "@id": `${siteUrl}/#group` } },
       ...upcoming.map((e) => ({
-        "@type": "MusicEvent", name: e.title, startDate: e.starts_at, description: e.description || undefined, url: e.link || siteUrl,
+        "@type": "MusicEvent", name: e.title, startDate: e.starts_at, description: e.description || undefined, url: /^https:\/\//.test(e.link ?? "") ? e.link : siteUrl,
         eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: e.venue || e.city || "نارون", address: e.city || undefined }, performer: { "@id": `${siteUrl}/#group` },
       })),

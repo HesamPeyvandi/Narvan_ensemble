@@ -9,8 +9,9 @@ export function Reveal({ id, children }: { id: string; children: ReactNode }) {
     const el = ref.current!;
     if (seen.has(id)) return;
     el.classList.add("armed");
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
+    // همه‌ی رویدادهای صف را بررسی می‌کنیم؛ اگر فقط اولی خوانده شود و «دیده‌نشده» باشد، با اسکرول سریع کارت برای همیشه مخفی می‌ماند
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
       el.classList.add("in");
       seen.add(id);
       io.disconnect();

@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = (await getPerformances()).find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.title, description: p.description, openGraph: { title: p.title, images: [p.poster_path ? imageUrl(p.poster_path) : "/images/hero.webp"] } };
+  return { title: p.title, description: p.description || [`${p.title}؛ اجرای گروه موسیقی سنتی نارون`, [p.venue, p.city].filter(Boolean).join("، ")].filter(Boolean).join(" – "), openGraph: { title: p.title, images: [p.poster_path ? imageUrl(p.poster_path) : "/images/hero.webp"] } };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

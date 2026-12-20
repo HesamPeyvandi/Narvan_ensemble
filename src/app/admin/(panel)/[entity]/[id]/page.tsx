@@ -31,7 +31,7 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
       const time = d ? d.toLocaleTimeString("sv-SE", { timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit" }) : "20:00";
       return (
         <div key={f.name} className="field wide">{f.label}
-          <span className="row"><JalaliDate name={f.name + "_date"} initial={date} /><input type="time" name={f.name + "_time"} defaultValue={time} required style={{ width: "8rem" }} /></span>
+          <span className="row"><JalaliDate name={f.name + "_date"} initial={date} /><input type="time" aria-label="ساعت" name={f.name + "_time"} defaultValue={time} required style={{ width: "8rem" }} /></span>
         </div>
       );
     }
@@ -58,7 +58,7 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
         <form className="card drop" action={uploadPhoto.bind(null, entity, id)}>
           <strong>عکس</strong>
           {row[e.photo] && <img src={imageUrl(row[e.photo])} alt="" />}
-          <input type="file" name="file" accept="image/jpeg,image/png,image/webp" required />
+          <input type="file" name="file" aria-label="انتخاب عکس" accept="image/jpeg,image/png,image/webp" required />
           <Submit>آپلود و ذخیره‌ی عکس</Submit>
           <small>JPG، PNG یا WebP تا ۴ مگابایت</small>
         </form>
@@ -81,7 +81,7 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
                 {m?.storage_path && <img src={imageUrl(m.storage_path)} alt="" />}
                 {m ? m.external_url && <span dir="ltr">{m.external_url}</span> : <textarea name="url" rows={3} placeholder="کد امبد آپارات (iframe یا script) یا لینک ویدیو" required dir="ltr" />}
                 <input name="caption" defaultValue={m?.caption} placeholder="زیرنویس" />
-                <select name="category_id" defaultValue={m?.category_id ?? ""}><option value="">دسته</option>{mediaCats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+                <select name="category_id" aria-label="دسته‌ی رسانه" defaultValue={m?.category_id ?? ""}><option value="">دسته</option>{mediaCats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
                 <Submit>{m ? "ذخیره" : "افزودن ویدیو"}</Submit>
               </form>
               {m && <Delete action={removeMedia.bind(null, id, m.id)} />}

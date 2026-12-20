@@ -14,7 +14,7 @@ const find = async (p: Props["params"]) => {
 
 export async function generateMetadata({ params }: Props) {
   const m = await find(params);
-  return m ? { title: m.full_name, description: `${m.instrument} در گروه نارون` } : {};
+  return m ? { title: m.full_name, description: m.instrument ? `${m.instrument} در گروه نارون` : `${m.full_name}، عضو گروه موسیقی سنتی نارون` } : {};
 }
 
 export default async function Page({ params }: Props) {
