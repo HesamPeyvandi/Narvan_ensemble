@@ -42,9 +42,9 @@ export default async function Page({ params }: Props) {
         <h1>{m.full_name}</h1>
         <p className="instrument">{[m.instrument, m.role_title].filter(Boolean).join("، ")}</p>
         <i className="orn line" aria-hidden="true" />
-        <p className="lead">{m.bio || "[بیوگرافی به‌زودی اضافه می‌شود]"}</p>
+        {m.bio && <p className="lead">{m.bio}</p>}
         {m.extra && <p>{m.extra}</p>}
-        <i className="orn lotus" aria-hidden="true" />
+        {(m.bio || m.extra) && <i className="orn lotus" aria-hidden="true" />}
         <Link className="insta" href="/members">همه‌ی اعضا</Link>
       </div>
     </article>

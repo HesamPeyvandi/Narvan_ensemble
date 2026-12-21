@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
 import { VideoFrame } from "@/components/VideoFrame";
 import { getMedia, getPerformances, imageUrl } from "@/lib/data";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { PageTitle } from "@/components/PageTitle";
 import { faDate } from "@/lib/format";
 import { siteUrl } from "@/lib/site";
 
@@ -26,10 +28,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     image: p.poster_path ? imageUrl(p.poster_path) : undefined, performer: { "@type": "MusicGroup", name: "گروه موسیقی نارون", url: siteUrl },
   };
   return (
-    <article className="wrap page">
+    <article className="wrap page perf">
       {ld && <JsonLd data={ld} />}
-      <h1>{p.title}</h1>
-      <p>{[faDate(new Date(p.performed_on)), p.venue, p.city].filter(Boolean).join("، ")}</p>
+      <PageTitle compact>{p.title}</PageTitle>
+      <p className="when">{[faDate(new Date(p.performed_on)), p.venue, p.city].filter(Boolean).join("، ")}</p>
       {media.filter((m) => m.kind === "video_link").map((m) => (
         <VideoFrame key={m.id} url={m.external_url} title={m.caption || p.title} />
       ))}
@@ -38,6 +40,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <Gallery
         photos={media.filter((m) => m.kind === "photo").map((m) => ({ id: m.id, src: imageUrl(m.storage_path!), caption: m.caption }))}
       />
+      <p className="more"><Link className="insta" href="/performances">بازگشت به آرشیو</Link></p>
     </article>
   );
 }

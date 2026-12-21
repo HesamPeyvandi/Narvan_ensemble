@@ -59,17 +59,21 @@ export default async function Home() {
       <section id={key} className={`wrap block block-${key}`}>
         <h2>{c.title || titles[key] || key}</h2>
         {key === "members" ? (
-          <><MemberList members={members.filter((m) => m.is_featured)} /></>
+          <><MemberList members={members.filter((m) => m.is_featured)} /><p className="more"><Link className="insta" href="/members">همه‌ی اعضا</Link></p></>
         ) : key === "upcoming" ? (
           <Upcoming events={upcoming} />
         ) : key === "performances" ? (
+          <>
           <div className="videos">
             {(videos.length ? videos : [null]).map((v) => (
               <VideoFrame key={v?.id ?? "sample"} url={v?.external_url ?? null}
+                href={v ? (v.performances?.slug ? `/performances/${v.performances.slug}` : undefined) : `/performances/${samplePerformances[0].slug}`}
                 title={v?.performances?.title ?? v?.caption ?? samplePerformances[0].title}
                 date={v?.performances?.performed_on ?? (v ? undefined : samplePerformances[0].performed_on)} />
             ))}
           </div>
+          <p className="more"><Link className="insta" href="/performances">اجراهای بیشتر</Link></p>
+          </>
         ) : (
           <div className={key === "intro" ? "" : "ornate"}>
             <p className="lead">{c.text || sampleText[key]}</p>

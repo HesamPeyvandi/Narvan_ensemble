@@ -10,7 +10,7 @@ export function Gallery({ photos }: { photos: { id: string; src: string; caption
   if (!photos.length) return null;
   return (
     <>
-      <div className="gallery">
+      <div className="gallery" style={{ "--n": Math.min(photos.length, 3) } as React.CSSProperties}>
         {photos.map((p, n) => (
           <button key={p.id} onClick={() => { setI(n); dialog.current?.showModal(); }} aria-label={p.caption || "بزرگ‌نمایی عکس"}>
             <Image src={p.src} alt={p.caption} width={600} height={450} sizes="(max-width: 31.5rem) calc(100vw - 2.5rem), (max-width: 46.5rem) calc((100vw - 3.5rem) / 2), calc((min(100vw - 2.5rem, 76rem) - 2rem) / 3)" quality={80} style={{ width: "100%", height: "auto" }} />
