@@ -8,15 +8,39 @@ type Event = Record<string, unknown> & { type: string };
 let firstView = true;
 let errors = 0;
 
-function send(e: Event) {
-  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  if (nav.webdriver || nav.globalPrivacyControl) return;
-  const body = JSON.stringify({ path: location.pathname, ...e });
-  if (!nav.sendBeacon?.("/api/collect", body)) fetch("/api/collect", { method: "POST", body, keepalive: true }).catch(() => {});
+// رویدادها در صف می‌مانند و یک‌جا ارسال می‌شوند (درخواست کمتر = مصرف کمتر Vercel)
+const queue: Event[] = [];
+let timer: ReturnType<typeof setTimeout> | undefined;
+let gone = false; // صفحه پنهان یا بسته شده
+
+function flush() {
+  clearTimeout(timer);
+  timer = undefined;
+  if (!queue.length) return;
+  const body = JSON.stringify({ events: queue.splice(0, 20) });
+  if (!navigator.sendBeacon?.("/api/collect", body)) fetch("/api/collect", { method: "POST", body, keepalive: true }).catch(() => {});
 }
 
+// when: "now" همین لحظه، "soon" تا چند ثانیه‌ی دیگر، "later" همراه ارسال بعدی
+function send(e: Event, when: "now" | "soon" | "later" = "soon") {
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+  if (nav.webdriver || nav.globalPrivacyControl) return;
+  queue.push({ path: location.pathname, ...e });
+  if (gone) queueMicrotask(flush);
+  else if (when === "now" || queue.length >= 15) flush();
+  else if (when === "soon") timer ??= setTimeout(flush, 5000);
+}
+
+// مدل و نسخه‌ی دستگاه (فقط مرورگرهای مبتنی بر کروم اعلام می‌کنند)
+type Hints = { getHighEntropyValues(h: string[]): Promise<{ model?: string; platformVersion?: string }> };
+let hints: Promise<{ model: string; osv: string }> | undefined;
+const deviceHints = () =>
+  (hints ??= Promise.resolve((navigator as Navigator & { userAgentData?: Hints }).userAgentData?.getHighEntropyValues(["model", "platformVersion"]))
+    .then((h) => ({ model: h?.model ?? "", osv: h?.platformVersion ?? "" }))
+    .catch(() => ({ model: "", osv: "" })));
+
 const vital: Parameters<typeof useReportWebVitals>[0] = (m) => {
-  if (["LCP", "CLS", "INP", "FCP", "TTFB"].includes(m.name)) send({ type: "vital", name: m.name, value: m.value });
+  if (["LCP", "CLS", "INP", "FCP", "TTFB"].includes(m.name)) send({ type: "vital", name: m.name, value: m.value }, "later");
 };
 
 // برچسب خوانا برای هر کلیک
@@ -50,38 +74,52 @@ export function Analytics() {
       const h = document.documentElement.scrollHeight - innerHeight;
       depth = Math.max(depth, h <= 0 ? 100 : Math.min(100, Math.round((scrollY / h) * 100)));
     };
-    const view = setTimeout(() => {
+    const view = setTimeout(async () => {
+      const device = await deviceHints();
       const q = new URLSearchParams(location.search);
       send({
         type: document.querySelector(".notfound") ? "notfound" : "view", path, first: firstView, referrer: firstView ? document.referrer : "",
         utm_source: q.get("utm_source") ?? "", utm_medium: q.get("utm_medium") ?? "", utm_campaign: q.get("utm_campaign") ?? "",
-        screen: `${screen.width}×${screen.height}`, lang: navigator.language,
-      });
+        screen: `${screen.width}×${screen.height}`, lang: navigator.language, ...device,
+      }, "now");
       firstView = false;
       measure();
     }, 600);
-    const flush = () => {
+    // مدت ماندن تا این لحظه؛ leaving یعنی کاربر صفحه را ترک یا پنهان کرده است
+    const report = (leaving: boolean) => {
       if (since) visibleMs += performance.now() - since;
       since = 0;
-      if (visibleMs < 1000) return;
-      send({ type: "leave", path, value: Math.min(1800, Math.round(visibleMs / 1000)), name: String(depth) });
-      visibleMs = 0;
+      const seconds = Math.min(1800, Math.round(visibleMs / 1000));
+      if (visibleMs >= 1000) {
+        send({ type: "leave", path, value: seconds, name: String(depth), gone: leaving }, "later");
+        visibleMs = 0;
+      } else if (leaving) send({ type: "bye", path }, "later");
+    };
+    const hide = () => {
+      if (gone) return;
+      report(true);
+      gone = true;
+      flush();
     };
     const visibility = () => {
-      if (document.visibilityState === "hidden") flush();
-      else since = performance.now();
+      if (document.visibilityState === "hidden") hide();
+      else {
+        gone = false;
+        since = performance.now();
+        send({ type: "ping", path }, "now"); // برگشت به سایت
+      }
     };
-    const beat = setInterval(() => { if (document.visibilityState === "visible") send({ type: "ping", path }); }, 60_000);
+    const beat = setInterval(() => { if (document.visibilityState === "visible") send({ type: "ping", path }, "now"); }, 120_000);
     addEventListener("scroll", measure, { passive: true });
     document.addEventListener("visibilitychange", visibility);
-    addEventListener("pagehide", flush);
+    addEventListener("pagehide", hide);
     return () => {
       clearTimeout(view);
       clearInterval(beat);
-      flush();
+      report(false);
       removeEventListener("scroll", measure);
       document.removeEventListener("visibilitychange", visibility);
-      removeEventListener("pagehide", flush);
+      removeEventListener("pagehide", hide);
     };
   }, [path]);
 

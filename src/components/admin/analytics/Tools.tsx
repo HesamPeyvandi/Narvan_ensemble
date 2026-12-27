@@ -2,11 +2,11 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-// تازه‌سازی خودکار هر یک دقیقه (فقط وقتی تب باز و دیده می‌شود)
+// تازه‌سازی خودکار هر ۲۰ ثانیه (فقط وقتی تب باز و دیده می‌شود)
 export function AutoRefresh() {
   const router = useRouter();
   useEffect(() => {
-    const t = setInterval(() => { if (document.visibilityState === "visible") router.refresh(); }, 60_000);
+    const t = setInterval(() => { if (document.visibilityState === "visible") router.refresh(); }, 20_000);
     return () => clearInterval(t);
   }, [router]);
   return null;

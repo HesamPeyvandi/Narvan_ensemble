@@ -24,6 +24,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
     db.from("members").select("id,slug,full_name"),
     db.from("performances").select("slug,title"),
   ]);
+  const devices = await db.rpc("analytics_devices", { p_from: new Date(start).toISOString(), p_to: new Date(now).toISOString() });
 
   const head = (
     <div className="head">
@@ -37,6 +38,8 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
     return <>{head}<p className="alert" role="alert">گزارش در دسترس نیست. اگر تازه این بخش را منتشر کرده‌ای، فایل <bdi>supabase/migrations/0005_analytics.sql</bdi> را در SQL Editor اجرا کن.</p></>;
   }
   const r = data as Report;
+  const d = (devices.data ?? { models: [], versions: [] }) as { models: Report["os"]; versions: Report["os"] };
+  const model = (l: string) => l.replace("(mobile)", "(موبایل)").replace("(desktop)", "(دسکتاپ)").replace("(tablet)", "(تبلت)");
 
   // نام خوانا برای هر آدرس
   const titles = new Map<string, string>([["/", "صفحه‌ی اصلی"], ["/members", "اعضا"], ["/performances", "آرشیو اجراها"]]);
@@ -107,13 +110,17 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
       <h2 id="audience">بازدیدکنندگان</h2>
       <div className="an-grid">
         <Bars title="دستگاه" items={r.device.map((x) => ({ label: deviceName[x.label] ?? x.label, n: x.n }))} />
+        <Bars title="مدل دستگاه" items={d.models.map((x) => ({ label: model(x.label), n: x.n }))} />
         <Bars title="سیستم‌عامل" items={r.os} />
+        <Bars title="نسخه‌ی سیستم‌عامل" items={d.versions} />
         <Bars title="مرورگر" items={r.browser} />
         <Bars title="کشور" items={r.country.map((x) => ({ label: countryName(x.label), n: x.n }))} />
         <Bars title="شهر" items={r.city.map((x) => ({ label: `${x.label} (${countryName(x.country)})`, n: x.n }))} />
         <Bars title="زبان مرورگر" items={r.lang.map((x) => ({ label: langName(x.label), n: x.n }))} />
         <Bars title="اندازه‌ی صفحه" items={r.screen} />
       </div>
+      {devices.error && <p className="alert" role="alert">برای دیدن مدل دستگاه‌ها فایل <bdi>supabase/migrations/0006_analytics_devices.sql</bdi> را اجرا کن.</p>}
+      <p className="an-note">مدل دقیق فقط برای اندروید با کروم و مرورگرهای مشابه معلوم است (به‌صورت کد مدل، مثل <bdi>SM-S918B</bdi>). آیفون فقط «iPhone» اعلام می‌کند و کامپیوترها مدل ندارند.</p>
       <p className="an-note">کشور و شهر تقریبی است و برای کسانی که VPN دارند (بیشتر کاربران داخل ایران) قابل‌اعتماد نیست.</p>
 
       <h2 id="pages">صفحه‌ها</h2>

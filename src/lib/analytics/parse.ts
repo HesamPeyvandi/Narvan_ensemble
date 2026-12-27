@@ -19,3 +19,16 @@ export function classifySource(referrer: string, utmSource: string, ua: string, 
     : /google|googlequicksearchbox/.test(s) ? "google" : /bing|duckduckgo|yahoo|yandex/.test(host) ? "search" : utmSource ? "campaign" : host ? "other" : "direct";
   return { source, ref_host: host };
 }
+
+// مدل دستگاه و نسخه‌ی سیستم‌عامل. اندروید و ویندوز از Client Hints کروم می‌آید؛ آیفون مدل دقیق را اعلام نمی‌کند.
+export function deviceInfo(ua: string, hintModel: string, hintVersion: string) {
+  const code = hintModel.replace(/[^\w +().-]/g, "").trim().slice(0, 32);
+  const brand = /^SM-/i.test(code) ? "Samsung" : /^Pixel/i.test(code) ? "Google" : /^(CPH|PH[A-Z]\d)/.test(code) ? "OPPO/OnePlus" : /^RMX/.test(code) ? "Realme"
+    : /^(M2\d{3}|2\d{3,}[A-Z]|Redmi|POCO|Mi )/i.test(code) ? "Xiaomi" : "";
+  const model = /ipad/i.test(ua) ? "Apple iPad" : /iphone/i.test(ua) ? "Apple iPhone" : code ? (brand && !code.startsWith(brand) ? `${brand} ${code}` : code) : "";
+  const major = parseInt(hintVersion, 10);
+  const ios = ua.match(/(?:iPhone|CPU) OS (\d+)/);
+  const os_version = /iphone|ipad/i.test(ua) ? (ios ? `iOS ${ios[1]}` : "") : !Number.isFinite(major) || major <= 0 ? ""
+    : /windows/i.test(ua) ? (major >= 13 ? "Windows 11" : "Windows 10") : /android/i.test(ua) ? `Android ${major}` : /mac os/i.test(ua) ? `macOS ${major}` : "";
+  return { model, os_version };
+}

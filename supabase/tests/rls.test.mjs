@@ -21,6 +21,8 @@ await db.exec(readFileSync(new URL("../migrations/0003_login_throttle.sql", impo
 await db.exec(readFileSync(new URL("../migrations/0004_member_slug.sql", import.meta.url), "utf8"));
 const analytics = readFileSync(new URL("../migrations/0005_analytics.sql", import.meta.url), "utf8");
 await db.exec(analytics); await db.exec(analytics); // اجرای دوباره باید بی‌خطا باشد
+const analytics2 = readFileSync(new URL("../migrations/0006_analytics_devices.sql", import.meta.url), "utf8");
+await db.exec(analytics2); await db.exec(analytics2);
 const admin = "00000000-0000-0000-0000-000000000001", other = "00000000-0000-0000-0000-000000000002";
 await db.exec(`
   insert into auth.users values ('${admin}'), ('${other}'); insert into public.admins values ('${admin}');
@@ -94,3 +96,20 @@ for (let i = 0; i < 200; i++) await hit({ type: "click", path: "/", name: "x" },
 await as("authenticated", admin);
 assert.ok((await db.query(range)).rows[0].r.clicks[0].n <= 150, "سقف ۱۵۰ رویداد در ۱۰ دقیقه برای هر بازدیدکننده");
 console.log("analytics: OK");
+
+// نسخه‌ی ۲: خروج فوری و مدل دستگاه
+const liveCount = async () => { await as("authenticated", admin); return (await db.query(range)).rows[0].r.online; };
+const before = await liveCount();
+await as("anon"); await hit({ type: "view", path: "/", model: "Samsung SM-S918B", os_version: "Android 14" }, "7.7.7.7");
+assert.equal(await liveCount(), before + 1);
+await as("anon"); await hit({ type: "leave", path: "/", value: 3, gone: true }, "7.7.7.7");
+await hit({ type: "vital", path: "/", name: "CLS", value: 0 }, "7.7.7.7"); // معیار سرعت بعد از خروج نباید دوباره آنلاینش کند
+assert.equal(await liveCount(), before, "بعد از خروج باید همان لحظه کم شود");
+await as("anon"); await hit({ type: "ping", path: "/" }, "7.7.7.7"); await hit({ type: "bye", path: "/" }, "7.7.7.7");
+assert.equal(await liveCount(), before);
+const devices = "select analytics_devices(now() - interval '1 day', now() + interval '1 minute') as r";
+await as("authenticated", admin);
+const dv = (await db.query(devices)).rows[0].r;
+assert.ok(dv.models.some((x) => x.label === "Samsung SM-S918B") && dv.versions[0].label === "Android 14");
+await as("anon"); await assert.rejects(db.query(devices), "عموم نباید مدل‌ها را بخواند");
+console.log("analytics v2: OK");

@@ -5,6 +5,7 @@ import { useEffect, useState, type ComponentType } from "react";
 export function Analytics() {
   const [Tracker, setTracker] = useState<ComponentType | null>(null);
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_ANALYTICS === "off") return; // کلید خاموش کردن آمار (برای صرفه‌جویی در مصرف)
     let timer: ReturnType<typeof setTimeout>;
     const load = () => import("./AnalyticsTracker").then((m) => setTracker(() => m.Analytics)).catch(() => {});
     const start = () => { timer = setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(load, { timeout: 2000 }) : load()), 200); };
