@@ -1,3 +1,4 @@
+import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { NotFoundContent } from "@/components/NotFoundContent";
@@ -16,6 +17,7 @@ export default async function NotFound() {
         <NotFoundContent />
       </main>
       <Footer />
+      <Analytics />
     </>
   );
 }

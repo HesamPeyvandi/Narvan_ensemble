@@ -9,7 +9,7 @@ export function Sidebar({ items }: { items: { key: string; label: string }[] }) 
   return (
     <nav className="side" aria-label="منوی مدیریت">
       <span className="logo">نارون</span>
-      {[{ key: "", label: "پیشخوان" }, ...items].map((i) => {
+      {[{ key: "", label: "پیشخوان" }, { key: "analytics", label: "آمار" }, ...items].map((i) => {
         const href = i.key ? `/admin/${i.key}` : "/admin";
         const active = i.key ? path === href || path.startsWith(`${href}/`) : path === href;
         return <Link key={href} href={href} aria-current={active ? "page" : undefined}><Icon name={i.key || "dashboard"} />{i.label}</Link>;

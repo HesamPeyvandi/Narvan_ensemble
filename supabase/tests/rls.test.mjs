@@ -19,6 +19,8 @@ await db.exec(readFileSync(new URL("../migrations/0001_init.sql", import.meta.ur
 await db.exec(readFileSync(new URL("../migrations/0002_upcoming.sql", import.meta.url), "utf8"));
 await db.exec(readFileSync(new URL("../migrations/0003_login_throttle.sql", import.meta.url), "utf8"));
 await db.exec(readFileSync(new URL("../migrations/0004_member_slug.sql", import.meta.url), "utf8"));
+const analytics = readFileSync(new URL("../migrations/0005_analytics.sql", import.meta.url), "utf8");
+await db.exec(analytics); await db.exec(analytics); // اجرای دوباره باید بی‌خطا باشد
 const admin = "00000000-0000-0000-0000-000000000001", other = "00000000-0000-0000-0000-000000000002";
 await db.exec(`
   insert into auth.users values ('${admin}'), ('${other}'); insert into public.admins values ('${admin}');
@@ -64,3 +66,31 @@ for (const bad of ["Ali", "ali_test", "-ali", "ali-", "علی", "a--b", ""]) awa
 await as("anon");
 assert.equal((await db.query("select slug from members where slug = 'ali-test'")).rows.length, 0, "عضو منتشرنشده برای عموم دیده نمی‌شود");
 console.log("members slug: OK");
+
+// آمار: عموم فقط از طریق track می‌نویسد و هیچ‌چیز نمی‌خواند؛ گزارش فقط برای مدیر
+await as("anon");
+const hit = (p, ip = "1.1.1.1") => db.query("select track($1::jsonb, $2, 'ua')", [JSON.stringify(p), ip]);
+await hit({ type: "view", path: "/", source: "instagram" });
+await hit({ type: "leave", path: "/", value: 30, name: "80" });
+await hit({ type: "click", path: "/", name: "همه‌ی اعضا" });
+await hit({ type: "view", path: "/members" });
+await hit({ type: "view", path: "/", source: "google" }, "2.2.2.2");
+await hit({ type: "bogus", path: "/" }); await hit({ type: "view", path: "http://evil" });
+await assert.rejects(db.query("select * from analytics_events"), "عموم نباید رویدادها را بخواند");
+await assert.rejects(db.query("insert into analytics_events(type,path,visitor) values ('view','/','x')"), "عموم نباید مستقیم بنویسد");
+const range = "select analytics_report(now() - interval '1 day', now() + interval '1 minute') as r";
+await assert.rejects(db.query(range), "عموم نباید گزارش بگیرد");
+await as("authenticated", other);
+await assert.rejects(db.query(range), "کاربر غیرمدیر نباید گزارش بگیرد");
+await as("authenticated", admin);
+const r = (await db.query(range)).rows[0].r;
+assert.equal(r.now.visitors, 2); assert.equal(r.now.views, 3); assert.equal(r.now.sessions, 2); assert.equal(r.now.bounce, 50);
+assert.deepEqual(r.sources.map((x) => x.label).sort(), ["google", "instagram"]);
+assert.equal(r.pages.find((x) => x.path === "/").scroll, 80);
+assert.equal(r.clicks[0].label, "همه‌ی اعضا"); assert.equal(r.online, 2);
+assert.deepEqual(r.trails[0].steps, ["/", "/members"]);
+await as("anon");
+for (let i = 0; i < 200; i++) await hit({ type: "click", path: "/", name: "x" }, "9.9.9.9");
+await as("authenticated", admin);
+assert.ok((await db.query(range)).rows[0].r.clicks[0].n <= 150, "سقف ۱۵۰ رویداد در ۱۰ دقیقه برای هر بازدیدکننده");
+console.log("analytics: OK");
