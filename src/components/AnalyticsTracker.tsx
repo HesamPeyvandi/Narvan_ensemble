@@ -85,19 +85,25 @@ export function Analytics() {
       firstView = false;
       measure();
     }, 600);
-    // مدت ماندن تا این لحظه؛ leaving یعنی کاربر صفحه را ترک یا پنهان کرده است
-    const report = (leaving: boolean) => {
+    // مدت ماندن تا این لحظه؛ leaving: "hidden" (رفتن به تب دیگر) یا "closed" (ترک صفحه)
+    const report = (leaving: "" | "hidden" | "closed") => {
       if (since) visibleMs += performance.now() - since;
       since = 0;
       const seconds = Math.min(1800, Math.round(visibleMs / 1000));
       if (visibleMs >= 1000) {
         send({ type: "leave", path, value: seconds, name: String(depth), gone: leaving }, "later");
         visibleMs = 0;
-      } else if (leaving) send({ type: "bye", path }, "later");
+      } else if (leaving) send({ type: "ping", path, gone: leaving }, "later");
     };
     const hide = () => {
       if (gone) return;
-      report(true);
+      report("hidden");
+      gone = true;
+      flush();
+    };
+    const close = () => {
+      if (gone) send({ type: "bye", path, gone: "closed" }, "later");
+      else report("closed");
       gone = true;
       flush();
     };
@@ -112,14 +118,14 @@ export function Analytics() {
     const beat = setInterval(() => { if (document.visibilityState === "visible") send({ type: "ping", path }, "now"); }, 120_000);
     addEventListener("scroll", measure, { passive: true });
     document.addEventListener("visibilitychange", visibility);
-    addEventListener("pagehide", hide);
+    addEventListener("pagehide", close);
     return () => {
       clearTimeout(view);
       clearInterval(beat);
-      report(false);
+      report("");
       removeEventListener("scroll", measure);
       document.removeEventListener("visibilitychange", visibility);
-      removeEventListener("pagehide", hide);
+      removeEventListener("pagehide", close);
     };
   }, [path]);
 

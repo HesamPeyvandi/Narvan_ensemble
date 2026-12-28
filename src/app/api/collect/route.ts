@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       const src = view && first ? classifySource(str(d.referrer, 500), utm.utm_source, ua, host) : { source: "", ref_host: "" };
       await db.rpc("track", {
         p: {
-          type: str(d.type, 10), path, name: str(d.name, 160), gone: d.gone === true,
+          type: str(d.type, 10), path, name: str(d.name, 160), gone: str(d.gone, 8),
           value: typeof d.value === "number" && Number.isFinite(d.value) ? String(Math.round(d.value * 1000) / 1000) : null,
           ...src, ...(first ? utm : {}), ...parseUA(ua), ...(view ? deviceInfo(ua, str(d.model, 40), str(d.osv, 16)) : {}),
           screen: str(d.screen, 12), lang: str(d.lang, 12), country: h.get("x-vercel-ip-country") ?? "", city,

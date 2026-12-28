@@ -23,6 +23,8 @@ const analytics = readFileSync(new URL("../migrations/0005_analytics.sql", impor
 await db.exec(analytics); await db.exec(analytics); // اجرای دوباره باید بی‌خطا باشد
 const analytics2 = readFileSync(new URL("../migrations/0006_analytics_devices.sql", import.meta.url), "utf8");
 await db.exec(analytics2); await db.exec(analytics2);
+const analytics3 = readFileSync(new URL("../migrations/0007_analytics_online.sql", import.meta.url), "utf8");
+await db.exec(analytics3); await db.exec(analytics3);
 const admin = "00000000-0000-0000-0000-000000000001", other = "00000000-0000-0000-0000-000000000002";
 await db.exec(`
   insert into auth.users values ('${admin}'), ('${other}'); insert into public.admins values ('${admin}');
@@ -102,7 +104,7 @@ const liveCount = async () => { await as("authenticated", admin); return (await 
 const before = await liveCount();
 await as("anon"); await hit({ type: "view", path: "/", model: "Samsung SM-S918B", os_version: "Android 14" }, "7.7.7.7");
 assert.equal(await liveCount(), before + 1);
-await as("anon"); await hit({ type: "leave", path: "/", value: 3, gone: true }, "7.7.7.7");
+await as("anon"); await hit({ type: "leave", path: "/", value: 3, gone: "closed" }, "7.7.7.7");
 await hit({ type: "vital", path: "/", name: "CLS", value: 0 }, "7.7.7.7"); // معیار سرعت بعد از خروج نباید دوباره آنلاینش کند
 assert.equal(await liveCount(), before, "بعد از خروج باید همان لحظه کم شود");
 await as("anon"); await hit({ type: "ping", path: "/" }, "7.7.7.7"); await hit({ type: "bye", path: "/" }, "7.7.7.7");
@@ -113,3 +115,12 @@ const dv = (await db.query(devices)).rows[0].r;
 assert.ok(dv.models.some((x) => x.label === "Samsung SM-S918B") && dv.versions[0].label === "Android 14");
 await as("anon"); await assert.rejects(db.query(devices), "عموم نباید مدل‌ها را بخواند");
 console.log("analytics v2: OK");
+
+// رفتن به تب دیگر نباید فوراً کم کند، ولی مهلتش کوتاه است
+await as("anon"); await hit({ type: "view", path: "/" }, "8.8.8.8");
+const n1 = await liveCount();
+await as("anon"); await hit({ type: "leave", path: "/", value: 2, gone: "hidden" }, "8.8.8.8");
+assert.equal(await liveCount(), n1, "تب دیگر: هنوز آنلاین");
+await db.query("reset role"); await db.query("update analytics_live set seen = seen - interval '61 seconds'");
+await as("authenticated", admin); assert.ok((await db.query(range)).rows[0].r.online < n1, "بعد از مهلت باید کم شود");
+console.log("analytics online: OK");
