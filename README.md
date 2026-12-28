@@ -2,18 +2,13 @@
 
 <img src="docs/assets/banner.svg" alt="نارون — ریشه در سختی، شاخه در امید؛ همچو نارون" width="100%">
 
-<br><br>
+<br>
 
 [![Live](https://img.shields.io/badge/%E2%97%8F%20Live-narvan--ensemble.vercel.app-8C6A47?style=for-the-badge&labelColor=1B2A1F)](https://narvan-ensemble.vercel.app/)
-
-![Next.js](https://img.shields.io/badge/Next.js-16-1B2A1F?style=flat-square&logo=nextdotjs&logoColor=F8F4E9)
-![React](https://img.shields.io/badge/React-19-1B2A1F?style=flat-square&logo=react&logoColor=F8F4E9)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-1B2A1F?style=flat-square&logo=typescript&logoColor=F8F4E9)
-![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%C2%B7%20Auth%20%C2%B7%20Storage-1B2A1F?style=flat-square&logo=supabase&logoColor=F8F4E9)
-![Vercel](https://img.shields.io/badge/Vercel-Hobby-1B2A1F?style=flat-square&logo=vercel&logoColor=F8F4E9)
-![RTL](https://img.shields.io/badge/RTL-Persian--first-1F6F73?style=flat-square)
-
-<br>
+![Next.js](https://img.shields.io/badge/Next.js-16-1B2A1F?style=for-the-badge&logo=nextdotjs&logoColor=F8F4E9)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-1B2A1F?style=for-the-badge&logo=typescript&logoColor=F8F4E9)
+![Supabase](https://img.shields.io/badge/Supabase-live-1B2A1F?style=for-the-badge&logo=supabase&logoColor=F8F4E9)
+![RTL](https://img.shields.io/badge/RTL-Persian--first-1B2A1F?style=for-the-badge&labelColor=F8F4E9)
 
 <img src="docs/assets/divider.svg" alt="" width="45%">
 
@@ -21,63 +16,114 @@
 
 <div dir="rtl">
 
-<p align="center">
-<a href="#about">درباره</a> ·
-<a href="#shots">تصاویر</a> ·
-<a href="#features">امکانات</a> ·
-<a href="#admin">پنل مدیریت</a> ·
-<a href="#analytics">آمار</a> ·
-<a href="#arch">معماری</a> ·
-<a href="#speed">سرعت و مصرف</a> ·
-<a href="#security">امنیت</a> ·
-<a href="#run">راه‌اندازی</a> ·
-<a href="#roadmap">نقشه‌ی راه</a>
-</p>
+<br>
 
-<a name="about"></a>
 <p align="center"><img src="docs/assets/h-about.svg" alt="درباره‌ی پروژه" width="100%"></p>
 
-**نارون** وب‌سایت رسمی یک گروه موسیقی سنتی ایرانی است: سایتی فارسی و راست‌چین با حال‌وهوای نشریه‌ی هنری، همراه با **پنل مدیریت** کامل و **سامانه‌ی آمار اختصاصی**. محتوای سایت بدون دست‌زدن به کد ویرایش می‌شود و بلافاصله منتشر می‌شود.
+<br>
 
-مخاطبان اصلی: علاقه‌مندان موسیقی، برگزارکنندگان رویداد، نهادهای فرهنگی و حامیان.
+**نارون** هویت دیجیتال رسمی یک گروه موسیقی سنتی ایرانی است؛ سایتی فارسی‌محور با رویکرد نشریه‌ی هنری، همراه با یک **پنل مدیریت محتوای کامل** که بدون دست‌زدن به کد، همه‌ی بخش‌های سایت را قابل ویرایش می‌کند.
 
-> **ریشه در سختی، شاخه در امید؛ همچو نارون**
+مخاطبان اصلی: حامیان مالی، نهادهای فرهنگی، برگزارکنندگان رویداد و علاقه‌مندان به موسیقی.
 
-<a name="shots"></a>
+> **ریشه در سختی،
+> شاخه در امید؛
+> همچو نارون**
+
+<br>
+
+<div align="center"><img src="docs/assets/divider.svg" alt="" width="45%"></div>
+
+<br>
+
+<br>
+
+<p align="center"><img src="docs/assets/h-team.svg" alt="اعضای گروه" width="100%"></p>
+
+<br>
+<br>
+
+<p align="center"><img src="docs/assets/team.svg" alt="هفت عضو گروه نارون و سازهایشان" width="100%"></p>
+
+<br>
+
 <p align="center"><img src="docs/assets/h-shots.svg" alt="تصاویر" width="100%"></p>
 
-<p align="center"><img src="docs/assets/screen-home.jpg" alt="صفحه‌ی اصلی در دسکتاپ و موبایل" width="100%"></p>
-<p align="center"><img src="docs/assets/screen-pages.jpg" alt="آرشیو اجراها و صفحه‌ی ۴۰۴" width="100%"></p>
-<p align="center"><sub>صفحه‌ی اصلی، آرشیو اجراها و صفحه‌ی ۴۰۴ (با داده‌ی نمونه)</sub></p>
+<br>
 
-<a name="features"></a>
-<p align="center"><img src="docs/assets/h-features.svg" alt="ویژگی‌های کلیدی" width="100%"></p>
+<table dir="rtl">
+<tr>
+<td width="38%" align="center">
+<img src="docs/assets/hero-preview.jpg" alt="عکس گروه نارون که در هیرو استفاده می‌شود" width="100%"><br>
+<sub>عکس هیرو (دارایی اصلی پروژه)</sub>
+</td>
+<td width="62%" align="center">
+<img src="docs/assets/logo-small.png" alt="لوگوی نارون" height="260"><br>
+<sub>لوگوی نارون: ساز و شاخه‌ی برگ‌دار</sub>
+</td>
+</tr>
+</table>
 
-| | |
-|:--|:--|
-| 🎼 **اعضا** | صفحه‌ی مستقل برای هر نوازنده با نشانی تمیز مثل `/members/hesam-peyvandi` |
-| 🎭 **اجراها** | آرشیو گاه‌شمار با فیلتر سال و دسته؛ آلبوم عکس و ویدیوی جدا برای هر اجرا |
-| ⏳ **اجرای پیشِ رو** | بخشی مینیمال با شمارش معکوس و لینک بلیت |
-| 🎬 **ویدیو** | امبد از آپارات؛ فایل ویدیو روی سرور سایت قرار نمی‌گیرد |
-| 🌿 **فارسی‌محور** | `lang="fa"`، `dir="rtl"`، تاریخ شمسی، ارقام فارسی و فونت‌های محلی Ray و هستی |
-| ✨ **حرکت** | انیمیشن سبک بدون کتابخانه‌ی سنگین، با احترام به `prefers-reduced-motion` |
-| 🔎 **سئو** | `sitemap.xml`، `robots.txt`، داده‌ی ساختاریافته (`Person`، `MusicEvent`) و `llms.txt` |
-| 📱 **واکنش‌گرا** | طراحی‌شده برای موبایل و دسکتاپ |
+<br>
+
+<p align="center"><img src="docs/assets/showcase.svg" alt="پیش‌نمایش متحرک سایت" width="100%"><br><sub>نمای فعلی سایت، با محتوای نمونه</sub></p>
+
+<br>
+
+<p align="center"><img src="docs/assets/tour.svg" alt="گردشی در صفحه‌های سایت" width="100%"></p>
+
+<br>
+
+<div align="center"><img src="docs/assets/divider.svg" alt="" width="45%"></div>
+
+<br>
+
+<br>
 
 <p align="center"><img src="docs/assets/h-parts.svg" alt="بخش‌های سایت" width="100%"></p>
 
-| مسیر | شرح |
-|:--|:--|
-| `/` | هیرو، معرفی، اعضای منتخب، اجرای پیشِ رو، اجراهای منتخب، حمایت و همکاری، تماس |
-| `/members` و `/members/[slug]` | گروه و صفحه‌ی هر عضو |
-| `/performances` و `/performances/[slug]` | آرشیو و صفحه‌ی هر اجرا |
-| `/admin` | پنل مدیریت |
-| `/admin/analytics` | داشبورد آمار |
+<br>
 
-<a name="admin"></a>
+| صفحه | شرح |
+|:--|:--|
+| **صفحه‌ی اصلی** | هیرو سینمایی، معرفی گروه، هویت هنری، اعضای منتخب، اجراهای منتخب، حمایت و همکاری، تماس |
+| **اعضا** | حضور بصری مستقل برای هر نوازنده، با چیدمان تحریریه‌ای |
+| **آرشیو اجراها** | بایگانی گاه‌شمار با فیلتر سال و دسته، و آلبوم رسانه‌ی مستقل برای هر اجرا |
+| **`/admin`** | مدیریت صفحه‌ی اصلی، اعضا، اجراها، اجراهای پیشِ رو و تنظیمات سراسری |
+| **`/admin/analytics`** | داشبورد آمار بازدید |
+
+<br>
+
+<p align="center"><img src="docs/assets/h-features.svg" alt="ویژگی‌های کلیدی" width="100%"></p>
+
+<br>
+
+- **فارسی‌محور از پایه:** `lang="fa"` و `dir="rtl"`، تایپوگرافی ویژه‌ی فارسی، نیم‌فاصله و ارقام فارسی
+- **سیستم فونت قابل‌تنظیم:** فونت **Ray** به‌صورت محلی، با رجیستری مرکزی؛ وزن تیتر و متن مستقل از هم و قابل تغییر از پنل
+- **آلبوم‌های مستقل:** هر عکس و ویدیو دقیقاً به یک اجرا (یا دسته‌ی عمومی گروه) وصل است؛ مخلوط‌شدن آلبوم‌ها در سطح دیتابیس غیرممکن است
+- **بدون نیاز به بیلد مجدد:** تغییرات پنل بلافاصله روی سایت دیده می‌شود
+- **انیمیشن هدفمند:** سبک، بدون کتابخانه‌ی سنگین، و با احترام به `prefers-reduced-motion`
+- **اجرای پیشِ رو:** بخشی مینیمال با شمارش معکوس
+- **سئو:** نشانی تمیز اعضا، `sitemap.xml`، داده‌ی ساختاریافته و `llms.txt`
+- **امنیت:** احراز هویت Supabase، سیاست‌های RLS، بدون ثبت‌نام عمومی، بدون افشای کلیدهای حساس
+- **قابل‌حمل:** فرانت‌اند، دیتابیس، احراز هویت و فایل‌ها از هم مستقل‌اند؛ وابستگی غیرضروری به Vercel ندارد
+
+<br>
+
+<div align="center"><img src="docs/assets/divider.svg" alt="" width="45%"></div>
+
+<br>
+
+<br>
+
 <p align="center"><img src="docs/assets/h-admin.svg" alt="پنل مدیریت" width="100%"></p>
 
+<br>
+<br>
+
 <p align="center"><img src="docs/assets/flow.svg" alt="تغییرات پنل بدون بیلد مجدد در سایت دیده می‌شود" width="100%"></p>
+
+نشانی پنل: `/admin`
 
 - مدیریت **اعضا، اجراها، اجراهای پیشِ رو، دسته‌ها، بخش‌های صفحه‌ی اصلی و تنظیمات سایت**
 - مرتب‌سازی اعضا و بخش‌ها با **کشیدن و رها کردن**
@@ -93,6 +139,8 @@
 
 قالب‌های مجاز: JPG، PNG و WebP.
 
+<p align="center"><img src="docs/assets/strings.svg" alt="" width="100%"></p>
+
 <a name="analytics"></a>
 <p align="center"><img src="docs/assets/h-stats.svg" alt="آمار بازدید" width="100%"></p>
 
@@ -105,6 +153,8 @@
 | **مخاطب** | دستگاه و مدل آن، سیستم‌عامل، مرورگر، کشور و شهر، زبان، اندازه‌ی صفحه |
 | **رفتار** | صفحه‌های ورود و خروج، مسیرهای پرتکرار، کلیک‌ها، عمق اسکرول |
 | **کیفیت** | Web Vitals، خطاهای مرورگر و آدرس‌های ۴۰۴ |
+
+<p align="center"><img src="docs/assets/analytics.svg" alt="داشبورد آمار" width="100%"></p>
 
 ```mermaid
 sequenceDiagram
@@ -125,62 +175,54 @@ sequenceDiagram
 - رویدادهای قدیمی‌تر از ۱۸۰ روز به‌تدریج پاک می‌شوند.
 - مدل دقیق دستگاه فقط در برخی مرورگرها (مثل کروم اندروید) معلوم است و مکان تقریبی است، به‌ویژه با VPN.
 
-<a name="arch"></a>
+
+
+<br>
+
 <p align="center"><img src="docs/assets/h-arch.svg" alt="معماری" width="100%"></p>
+
+<br>
 
 ```mermaid
 flowchart LR
-  V([بازدیدکننده]) --> N[Next.js روی Vercel]
-  M([مدیر]) --> P["/admin"] --> N
-  N -->|محتوای منتشرشده| DB[(Postgres + RLS)]
-  P -->|ورود| AU[Supabase Auth]
-  P -->|آپلود تصویر| ST[(Storage)]
-  N -.->|امبد| AP[آپارات]
-  N -->|رویدادهای آمار| DB
-  GH([GitHub Actions و Vercel Cron]) -->|keepalive| N
+  V([بازدیدکننده]) --> W[Next.js + TypeScript]
+  A([مدیر سایت]) --> P["/admin"]
+  P --> W
+  W -->|فقط خواندن محتوای منتشرشده| DB[(Supabase PostgreSQL)]
+  P -->|احراز هویت| AU[Supabase Auth]
+  P -->|آپلود تصاویر| ST[(Supabase Storage)]
+  DB --- RLS{{RLS}}
+  W -.->|ویدیوهای حجیم| EXT[میزبان ویدیوی خارجی]
 ```
+
+### مدل داده
 
 ```mermaid
 erDiagram
-  performance_categories |o--o{ performances : "دسته"
-  performances |o--o{ media_items : "آلبوم"
-  media_categories |o--o{ media_items : "نوع"
-  members {
-    text slug
-    bool is_published
-    bool is_featured
-  }
-  performances {
-    text slug
-    date performed_on
+  performance_categories ||--o{ performances : "دسته‌بندی"
+  performances ||--o{ media_items : "آلبوم اجرا"
+  media_categories ||--o{ media_items : "نوع رسانه"
+  members }o--o{ home_sections : "اعضای منتخب"
+  site_settings {
+    text heading_font
+    text body_font
+    text seo_defaults
   }
   media_items {
-    text kind "photo یا video_link"
+    uuid performance_id "می‌تواند خالی باشد = رسانه‌ی عمومی گروه"
+    text kind "photo | video_link"
+    int  sort_order
   }
 ```
 
-<div dir="ltr">
+> نسخه‌ی کامل در `supabase/migrations` است.
 
-```text
-src/
-├─ app/
-│  ├─ (site)/          صفحه‌های عمومی
-│  ├─ admin/           پنل مدیریت و آمار
-│  └─ api/             collect · csp-report · keepalive
-├─ components/         اجزای سایت و پنل
-├─ lib/                داده، اکشن‌ها، آمار، فونت‌ها
-├─ styles/             globals.css · admin.css
-└─ proxy.ts            تازه‌سازی نشست در مسیرهای /admin
-supabase/
-├─ migrations/         0001 → 0007
-├─ tests/              آزمون مایگریشن و RLS
-└─ seed.sql            داده‌ی نمونه
-```
-
-</div>
+<br>
 
 <a name="speed"></a>
 <p align="center"><img src="docs/assets/h-speed.svg" alt="سرعت و مصرف" width="100%"></p>
+
+<p align="center"><img src="docs/assets/speed.svg" alt="امتیاز ۱۰۰ در PageSpeed" width="100%"></p>
 
 هدف ثابت پروژه: **امتیاز ۱۰۰ در PageSpeed** و کمترین مصرف از سهمیه‌ی رایگان Vercel.
 
@@ -193,23 +235,31 @@ supabase/
 > [!TIP]
 > اگر مصرف Vercel نگران‌کننده شد، با `NEXT_PUBLIC_ANALYTICS=off` و یک Redeploy آمار خاموش می‌شود.
 
-<a name="security"></a>
-<p align="center"><img src="docs/assets/h-sec.svg" alt="امنیت" width="100%"></p>
+<p align="center"><img src="docs/assets/strings.svg" alt="" width="100%"></p>
 
-| لایه | محافظت |
-|:--|:--|
-| **دیتابیس** | RLS روی جدول‌ها؛ ناشناس فقط محتوای منتشرشده را می‌خواند |
-| **مدیر** | Supabase Auth به‌همراه جدول `admins`؛ ثبت‌نام عمومی باید خاموش باشد |
-| **ورود** | مسدود شدن ۱۵ دقیقه‌ای پس از ۵ تلاش ناموفق از یک IP |
-| **مرورگر** | CSP، COOP، `X-Frame-Options`، `nosniff` و Permissions-Policy |
-| **رصد** | سیاست CSP سخت‌گیرانه‌تر در حالت Report-Only با گزارش به `/api/csp-report` |
-| **آمار** | جدول‌ها دسترسی مستقیم ندارند و گزارش فقط برای مدیر است |
+<p align="center"><img src="docs/assets/h-road.svg" alt="نقشه‌ی راه" width="100%"></p>
 
-> [!CAUTION]
-> کلید `service_role` یا `secret` را هرگز در مخزن، `.env` عمومی یا Vercel قرار ندهید. پروژه به آن نیازی ندارد.
+<br>
 
-<a name="run"></a>
+<br>
+
+<p align="center"><img src="docs/assets/roadmap.svg" alt="نقشه‌ی راه پروژه" width="100%"></p>
+
+<br>
+
+<p align="center"><img src="docs/assets/h-style.svg" alt="هویت بصری" width="100%"></p>
+
+<br>
+
+- **پالت:** کرم گرم `#F8F4E9` و سبز بسیار تیره `#1B2A1F`، برگرفته از لوگو؛ به‌همراه یک رنگ تأکید کم‌مصرف از کاشی‌های عکس هیرو
+- **تایپوگرافی:** خانواده‌ی **Ray** در ۷ وزن
+- **جهت هنری:** مینیمالیسم تحریریه‌ای، فضای سفید سخاوتمندانه، تصویر سینمایی، بدون تزئینات کلیشه‌ای
+
+<br>
+
 <p align="center"><img src="docs/assets/h-run.svg" alt="اجرای محلی" width="100%"></p>
+
+<br>
 
 **پیش‌نیاز:** Node.js نسخه‌ی ۲۲ یا بالاتر و یک پروژه‌ی [Supabase](https://supabase.com).
 
@@ -333,33 +383,25 @@ npm run dev
 
 </details>
 
-<p align="center"><img src="docs/assets/h-style.svg" alt="هویت بصری" width="100%"></p>
+<p align="center"><img src="docs/assets/h-sec.svg" alt="امنیت" width="100%"></p>
 
-| رنگ | کد | نقش |
-|:--|:--|:--|
-| ![](https://img.shields.io/badge/%20%20%20%20-F8F4E9?style=flat-square) کرم | `#F8F4E9` | زمینه |
-| ![](https://img.shields.io/badge/%20%20%20%20-1B2A1F?style=flat-square) سبز تیره | `#1B2A1F` | متن و سطح‌های تیره |
-| ![](https://img.shields.io/badge/%20%20%20%20-1F6F73?style=flat-square) فیروزه‌ای | `#1F6F73` | تأکید کاشی |
-| ![](https://img.shields.io/badge/%20%20%20%20-B98F66?style=flat-square) آجری | `#B98F66` | تزئینات و قاب‌ها |
+<br>
+<br>
 
-تزئینات سنتی ایرانی، قاب طاقی برگرفته از سردر داخل عکس گروه، تیترهای Ray و نام «نارون» با فونت هستی.
+<p align="center"><img src="docs/assets/tests.svg" alt="بررسی‌های امنیتی" width="100%"></p>
 
-<a name="roadmap"></a>
-<p align="center"><img src="docs/assets/h-road.svg" alt="نقشه‌ی راه" width="100%"></p>
+`npm test`
 
-- [x] سایت عمومی و پنل مدیریت
-- [x] امنیت، دسترس‌پذیری، سئو و انتشار
-- [x] آمار بازدید اختصاصی
-- [ ] کش ISR برای صفحه‌ی هر عضو و هر اجرا
-- [ ] اعمال کامل CSP سخت‌گیرانه
-- [ ] خروجی Excel و داده‌ی Search Console در پنل
-- [ ] پخش‌کننده‌ی صوتی و صفحه‌ی دعوت به اجرا
-- [ ] آزمون‌های سرتاسری در مخزن
+کلید `service-role` و هر رمز یا توکنی هرگز در مخزن قرار نمی‌گیرد. تنظیمات از طریق متغیرهای محیطی و فایل `.env.example` (فقط نام و مقدار نمونه) مدیریت می‌شود.
 
-<div align="center"><br><img src="docs/assets/divider.svg" alt="" width="45%"></div>
+<br>
+
+<div align="center"><img src="docs/assets/divider.svg" alt="" width="45%"></div>
+
+<br>
 
 <p align="center">
-طراحی و توسعه: <a href="https://github.com/HesamPeyvandi"><b>حسام پیوندی</b></a><br>
+طراحی و توسعه: <b>حسام پیوندی</b><br>
 <sub>ساخته‌شده برای گروه موسیقی نارون 🌿</sub>
 </p>
 
